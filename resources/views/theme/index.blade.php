@@ -37,6 +37,29 @@
             </div>
         </section>
 
+        <section id="section-text">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-sm-30 text-center wow fadeInRight" data-wow-delay="0s">
+                        <div class="de-images">
+                            <img class="di-small" src="{{asset('theme/images/misc/2.jpg')}}" alt="" />
+                            <img class="di-small-2" src="{{asset('theme/images/misc/3.jpg')}}" alt="" />
+                            <img class="img-fluid" src="{{asset('theme/images/misc/1.jpg')}}" alt="" />
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 offset-md-1 wow fadeInLeft" data-wow-delay="0s">
+                        <h2>Creative <span class="id-color">co-working</span> startup is take off here</h2>
+                        <p class="lead">
+                            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.
+                        </p>
+                        <div class="spacer-half"></div>
+                        <a class="btn-border light" href="#">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="section-highlight" data-bgimage="url({{asset('theme/images/background/2.png')}}) top">
             <div class="container">
                 <div class="row">
@@ -257,8 +280,6 @@
 
 <!-- BEGIN: Page JS-->
 @section('page-scripts')
-    <script src="{{asset('frontend/vendor/twentytwenty/jquery.event.move.js')}}"></script>
-    <script src="{{asset('frontend/vendor/twentytwenty/jquery.twentytwenty.js')}}"></script>
-    <script src="{{asset('frontend/vendor/isotope/isotope.pkgd.min.js')}}"></script>
+
 @endsection
 <!-- END: Page JS-->
