@@ -1,0 +1,225 @@
+{
+    "menu": [
+        {
+            "url": "#",
+            "name": "Dashboard",
+            "i18n": "Dashboard",
+            "icon": "desktop",
+            "tag": "2",
+            "tagcustom": "badge badge-light-danger badge-pill badge-round float-right mr-2",
+            "submenu": [
+                {
+                    "url": "admin/",
+                    "name": "eCommerce",
+                    "i18n": "eCommerce",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/dashboard-analytics",
+                    "name": "Analytics",
+                    "i18n": "Analytics",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "User",
+            "i18n": "User",
+            "icon": "users",
+            "submenu": [
+                {
+                    "url": "admin/all-user",
+                    "name": "Users",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/user/role",
+                    "name": "Roles",
+                    "i18n": "Roles",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/user/permission",
+                    "name": "Permissions",
+                    "i18n": "Permissions",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/new-user",
+                    "name": "Create",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "navheader": "Settings"
+        },
+        {
+            "url": "#",
+            "name": "General Settings",
+            "i18n": "wrench",
+            "icon": "wrench",
+            "submenu": [
+                {
+                    "url": "admin/general-settings/page-settings",
+                    "name": "Page Setting",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/general-settings/common-settings",
+                    "name": "Common Setting",
+                    "i18n": "Roles",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/header",
+                    "name": "Header Slider",
+                    "i18n": "Permissions",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/keyfeatures",
+                    "name": "Key Features",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/mission&vision",
+                    "name": "Mission, Vision & Principle",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/home_page",
+                    "name": "Homepage Setting",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
+                    "url": "admin/about_history",
+                    "name": "About History",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Menu Settings",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/menu",
+                    "name": "Menus",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Blog",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/blog",
+                    "name": "Blog",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/blog/category",
+                    "name": "Category",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Services",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/service",
+                    "name": "Services",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/service/category",
+                    "name": "Category",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Price Plan",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/price",
+                    "name": "Price",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/price_category",
+                    "name": "Category",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Image",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/image",
+                    "name": "Image",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/image_category",
+                    "name": "Category",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },
+        {
+            "url": "#",
+            "name": "Doctors",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/doctor_list",
+                    "name": "Doctors",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/department",
+                    "name": "Department",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                },{
+                    "url": "admin/doctor_degree",
+                    "name": "Degree",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        }
+    ]
+}

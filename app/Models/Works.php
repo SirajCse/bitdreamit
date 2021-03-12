@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Works extends Model
+{
+	use HasFactory;
+    protected $table = 'works';
+    protected $fillable = [
+        'title',
+        'gallery',
+        'status',
+        
+        'categories_id',
+        'slug',
+        'excerpt',
+        'meta_tag',
+        'meta_description',
+        'duration',
+        'clients',
+        'budget',
+        'description',
+        'gallery',
+        'image'
+    ];
+
+    public function getCategoriesIdAttribute($value){
+        return unserialize($value);
+    }
+
+}
