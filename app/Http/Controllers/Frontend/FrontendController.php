@@ -84,7 +84,7 @@ class FrontendController extends Controller
             array_push($all_contain_cat, $work->categories_id);
         }
         $all_work_category = WorksCategory::find($all_contain_cat);*/
-        return view('frontend.home')->with([
+        return view('theme.index')->with([
             'all_header_slider' => $all_header_slider,
             'feature_service' => $feature_service,
             'additional_services' => $additional_services,

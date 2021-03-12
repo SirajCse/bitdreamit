@@ -43,9 +43,14 @@ Route::view('/profile/password', 'profile.password')->middleware('auth');*/
     ->group(function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();
 });*/
+Route::get('/', [FrontendController::class,'index'])->name('home');
 
 Route::group(['middleware' => ['globalVariable']], function () {
-Route::get('/', [FrontendController::class,'index'])->name('home');
+    /*Route::get('/', [FrontendController::class,'index'])->name('home');
+    Route::get('/contact', [FrontendController::class,'contact'])->name('contact');
+    Route::get('/schedule', [FrontendController::class,'schedule'])->name('schedule');
+    Route::get('/prices', [FrontendController::class,'prices'])->name('prices');*/
+/*Route::get('/', [FrontendController::class,'index'])->name('home');
 Route::get('/about', [FrontendController::class,'about'])->name('about');
 Route::get('/prices', [FrontendController::class,'prices'])->name('prices');
 Route::get('/contact', [FrontendController::class,'contact'])->name('contact');
@@ -65,9 +70,9 @@ Route::get('/blogCategory/{category}', [FrontendController::class,'category'])->
 Route::get('/blogAuthor/{author}', [FrontendController::class,'author'])->name('blog.post.author');
 Route::get('/blogTag/{tag}', [FrontendController::class,'tag'])->name('blog.post.tag');
 Route::get('/blog/{blog}', [FrontendController::class,'blog_post_page'])->name('blog.post.page');
-/*Route::post('/blog/{post}/comments', ['uses' => 'CommentsController@store','as'   => 'blog.comments']);*/
+//Route::post('/blog/{post}/comments', ['uses' => 'CommentsController@store','as'   => 'blog.comments']);
 Route::get('/blog-grid', [FrontendController::class,'blog_grid'])->name('blog.grid');
-/*Route::get('/blog-post-page', [FrontendController::class,'blog_post_page'])->name('blog.post.page');*/
+//Route::get('/blog-post-page', [FrontendController::class,'blog_post_page'])->name('blog.post.page');*/
 });
 
 Route::middleware(['auth', 'verified'])
