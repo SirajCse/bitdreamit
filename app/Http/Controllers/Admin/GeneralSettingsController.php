@@ -93,6 +93,7 @@ class GeneralSettingsController extends Controller
             'social_contact_twitter'=>'nullable|string',
             'social_contact_google_plus'=>'nullable|string',
             'social_contact_instagram'=>'nullable|string',
+            'social_contact_linkedin'=>'nullable|string',
             'social_contact_youtube'=>'nullable|string',
         ]);
 

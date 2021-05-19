@@ -65,6 +65,6 @@ class Kernel extends HttpKernel
         'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
         'perm' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
         'rorp' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
-        'globalVariable' => \App\Http\Middleware\GlobalVariableMiddleware::class,
+        /*'globalVariable' => \App\Http\Middleware\GlobalVariableMiddleware::class,*/
     ];
 }

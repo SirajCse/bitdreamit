@@ -17,6 +17,7 @@
 <script src="{{asset('theme/js/jquery.countTo.js')}}"></script>
 <script src="{{asset('theme/js/jquery.countdown.js')}}"></script>
 <script src="{{asset('theme/js/designesia.js')}}"></script>
+<script src="{{asset('theme/js/typed.js')}}"></script>
 <!-- BEGIN Vendor JS-->
 
 <!-- BEGIN: Page Vendor JS-->

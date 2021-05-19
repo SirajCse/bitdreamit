@@ -42,7 +42,7 @@
                                             <div class="col-sm-12 mt-1">
                                                 <label for="textarea-counter">Description</label>
                                                 <fieldset class="form-label-group mb-0">
-                                                    <textarea class="form-control " id="homepage_about_description" rows="4" name="homepage_about_description" placeholder="Short Description">{{get_static_option('homepage_about_description')}}</textarea>
+                                                    <textarea class="form-control " id="aboutpage_header_description" rows="4" name="aboutpage_header_description" placeholder="Short Description">{{get_static_option('aboutpage_header_description')}}</textarea>
                                                 </fieldset>
                                             </div>
 

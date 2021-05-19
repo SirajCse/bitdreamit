@@ -23,7 +23,7 @@
      var $tmp_h = '90';
 	 var $op_header_autoshow = 0;
 	 var grid_size = 10;
-	 
+
 	 if($('header').hasClass("has-topbar")){
 		  $tmp_h = '125px';
 	 }
@@ -224,7 +224,7 @@
          init();
          init_de();
          video_autosize();
-		 
+
 		 var header = $('header');
          header.removeClass('smaller');
          header.removeClass('logo-smaller');
@@ -232,13 +232,13 @@
 
          var mx = window.matchMedia("(max-width: 992px)");
 		 var osw = jQuery('.owl-slide-wrapper');
-         if (mx.matches) {			 
+         if (mx.matches) {
              osw.find("img").css("height", $(window).innerHeight());
              osw.find("img").css("width", "auto");
 			 if($op_header_autoshow==1){
 				 header.removeClass('autoshow');
 			 }
-			 
+
          } else {
              osw.find("img").css("width", "100%");
              osw.find("img").css("height", "auto");
@@ -272,7 +272,7 @@
 				}
 			}
          });
-		 
+
 		 jQuery("#ss-carousel").owlCarousel({
             center: true,
 			items:4,
@@ -290,12 +290,16 @@
 				}
 			}
          });
-		 
+
          jQuery("#testimonial-carousel").owlCarousel({
-            center: false,
+            center: true,
 			items:3,
 			loop:true,
 			margin:30,
+             dots: true,
+             autoplay:true,
+             autoplayHoverPause:true,
+             autoplayTimeout:3000,
 			responsive:{
 				1000:{
 					items:3
@@ -305,7 +309,7 @@
 				}
 			}
          });
-		 
+
 		 jQuery("#blog-carousel").owlCarousel({
             center: false,
 			items:3,
@@ -323,7 +327,7 @@
 				}
 			}
          });
-		 
+
 		 jQuery("#blog-carousel-3").owlCarousel({
             center: true,
 			items:5,
@@ -341,7 +345,7 @@
 				}
 			}
          });
-		 
+
 		 jQuery("#owl-logo").owlCarousel({
             center: false,
 			items:6,
@@ -362,7 +366,27 @@
 				}
 			}
          });
-		 
+		 jQuery("#owl-header-image").owlCarousel({
+            center: false,
+			items:1,
+			loop:true,
+			dots: false,
+			margin:30,
+			autoplay:true,
+			autoplayTimeout:10000,
+			responsive:{
+				1000:{
+					items:1
+				},
+				600:{
+					items:1
+				},
+				0:{
+					items:1
+				}
+			}
+         });
+
 		 jQuery(".project-carousel-4-nav").owlCarousel({
             center: true,
 			items:4,
@@ -380,15 +404,17 @@
 				}
 			}
          });
-		 
+
 		 jQuery("#owl-features").owlCarousel({
             center: true,
 			items:4,
 			loop:true,
 			dots: true,
 			margin:30,
-			autoplay:false,
-			autoplayTimeout:0,
+			autoplay:true,
+             autoHeight: true,
+            autoplayHoverPause:true,
+			autoplayTimeout:3000,
 			responsive:{
 				1000:{
 					items:4
@@ -401,7 +427,47 @@
 				}
 			}
          });
-		 
+
+         jQuery("#owl-news-home").owlCarousel({
+             center: true,
+             items:1,
+             loop:true,
+             dots: false,
+             margin:20,
+             autoplay:true,
+             autoHeight: true,
+             autoplayHoverPause:true,
+             autoplayTimeout:10000,
+             responsive:{
+                 0:{
+                     items:1
+                 }
+             }
+         });
+
+		 jQuery("#owl-features-home").owlCarousel({
+            center: true,
+			items:3,
+			loop:true,
+			dots: false,
+			margin:20,
+			autoplay:true,
+             autoHeight: true,
+            autoplayHoverPause:true,
+			autoplayTimeout:3000,
+			responsive:{
+				1000:{
+					items:3
+				},
+				600:{
+					items:2
+				},
+				0:{
+					items:1
+				}
+			}
+         });
+
          // Custom Navigation owlCarousel
          $(".next").on("click", function() {
              $(this).parent().parent().find('.blog-slide').trigger('owl.next');
@@ -649,7 +715,7 @@
              jQuery(this).parent().parent().find('.v-border').fadeTo(150, 0);
              jQuery(this).parent().parent().find('.de_tab_content > div').hide();
              var indexer = jQuery(this).index(); //gets the current index of (this) which is #nav li
-             jQuery(this).parent().parent().find('.de_tab_content > div:eq(' + indexer + ')').fadeIn(); //uses whatever index the link has to open the corresponding box 
+             jQuery(this).parent().parent().find('.de_tab_content > div:eq(' + indexer + ')').fadeIn(); //uses whatever index the link has to open the corresponding box
              jQuery(this).find('.v-border').fadeTo(150, 1);
          });
          // request quote function
@@ -694,7 +760,7 @@
              jQuery(this).fadeTo(150, 1);
              jQuery(this).parent().parent().find('.de_tab_content > div').hide();
              var indexer = jQuery(this).index(); //gets the current index of (this) which is #nav li
-             jQuery(this).parent().parent().find('.de_tab_content > div:eq(' + indexer + ')').show(); //uses whatever index the link has to open the corresponding box 
+             jQuery(this).parent().parent().find('.de_tab_content > div:eq(' + indexer + ')').show(); //uses whatever index the link has to open the corresponding box
          });
          // --------------------------------------------------
          // toggle
@@ -761,7 +827,7 @@
          });
          // mainmenu arrow click
          jQuery("#mainmenu > li > span").on("click", function() {
-             
+
              var iteration = $(this).data('iteration') || 1;
              switch (iteration) {
                  case 1:
@@ -953,12 +1019,17 @@
              if (iteration > 2) iteration = 1;
              $(this).data('iteration', iteration);
          });
-		 
+
 		 $("#sw-1").click(function() {
 			if($(this).is(":checked")){
 				$('.opt-1').css('display','none');
 				$('.opt-2').css('display','inline-block');
+
+				$('.opt-3').css('display','none');
+				$('.opt-4').css('display','inline-block');
 			}else{
+				$('.opt-2').css('display','none');
+				$('.opt-1').css('display','inline-block');
 				$('.opt-2').css('display','none');
 				$('.opt-1').css('display','inline-block');
 			}
@@ -1066,16 +1137,16 @@
 
          var preloader_pos = parseInt(jQuery(window).innerHeight() / 2) - 30;
          $(".preloader1").css("top", preloader_pos);
-		 
+
 		jQuery('.grid.border').css('padding-top', grid_size);
         jQuery('.grid.border').css('padding-left', grid_size);
-		
+
 		jQuery("#selector .opt").on("click", function() {
 			var color = jQuery(this).data('color');
             jQuery("#colors").attr("href", 'css/colors/'+color+'.css');
-         });		 
-		 
-		 
+         });
+
+
 		 jQuery("#selector .dark-mode").on("click", function() {
 			var iteration = $(this).data('iteration') || 1;
 			 switch (iteration) {
@@ -1087,7 +1158,7 @@
                      break;
                  case 2:
 					 jQuery('body').removeClass('dark-mode');
-					 jQuery('body').removeClass('text-light');					 
+					 jQuery('body').removeClass('text-light');
 					 jQuery(this).removeClass('active');
 					 jQuery(this).text('Enable Dark Mode');
                      break;
@@ -1097,8 +1168,8 @@
              $(this).data('iteration', iteration);
 		 });
      }
-	 
-	 
+
+
 	 function grid_gallery() {
             jQuery('.grid-item').each(function () {
                 var this_col = Number(jQuery(this).parent().attr('data-col'));
@@ -1180,7 +1251,7 @@
          //jQuery('.center-y').css('margin-top', (($doc_height - picheight) / 2)-100);
          jQuery('.full-height .de-video-container').css("min-height", $doc_height);
 
-		 
+
 		 if(jQuery('header').hasClass("autoshow")){
 			 $op_header_autoshow = 1;
 		 }
@@ -1220,7 +1291,7 @@
          jQuery('#menu-btn').on("click", function() {
 
             var h = jQuery('header')[0].scrollHeight;
-			
+
              if (mobile_menu_show == 0) {
                  jQuery('header.header-mobile').stop(true).animate({
                      'height': h
@@ -1300,7 +1371,7 @@
          /* --------------------------------------------------
           after window load
           * --------------------------------------------------*/
-		 
+
          video_autosize();
          filter_gallery();
          custom_bg();
@@ -1323,7 +1394,7 @@
          });
          sequence();
          sequence_a();
-	
+
 		$('.accordion-section-title').click(function(e){
          var currentAttrvalue = $(this).data('tab');
          if($(e.target).is('.active')){
@@ -1334,7 +1405,7 @@
              $('.accordion-section-content').slideUp(300).filter(currentAttrvalue).slideDown(300);
          }
      });
-		
+
 
          /* --------------------------------------------------
           * window | on resize
@@ -1360,7 +1431,7 @@
                  horizontalScrolling: false,
                  verticalOffset: 0
              });
-			 
+
              /* fade base scroll position */
              var target = $('.fadeScroll');
              var targetHeight = target.outerHeight();
@@ -1391,13 +1462,13 @@
 					 }
                  }
              });
-			 
+
 			 // acc
 			 $('.toggle').click(function(e) {
 				e.preventDefault();
-			  
+
 				var $this = $(this);
-			  
+
 				if ($this.next().hasClass('show')) {
 					$this.next().removeClass('show');
 					$this.next().slideUp(350);
@@ -1420,17 +1491,17 @@
                  $('.bg-loop').css('background-position', x + 'px 0');
              }, 50);
          })
-		 
+
 		$(window).load(function() {
         filter_gallery();
 		new WOW().init();
 		window.dispatchEvent(new Event('resize'));
-		
+
 		$('.grid').isotope({
 			itemSelector: '.grid-item'
         });
 		grid_gallery();
-		
+
          });
      });
  })(jQuery);

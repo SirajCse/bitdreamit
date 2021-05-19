@@ -18,54 +18,73 @@
                                 <div class="form-body">
                                     <div class="row">
 
-                                        <div class="col-12">
-                                            <p class="btn btn-light-primary">Home Page Information</p>
-                                        </div>
-                                        <div class="col-sm-6 mt-1">
-                                            <h6>Title Home Page</h6>
-                                            <input class="form-control " required id="homepage_about_title"
-                                                   name="homepage_about_title" type="text"
-                                                   value="{{get_static_option('homepage_about_title')}}"
-                                                   placeholder="{{__('Homepage About Title')}}">
-                                        </div>
-                                        <div class="col-sm-6 mt-1">
-                                            <h6>Subtitle Home Page</h6>
-                                            <input class="form-control " required id="homepage_about_sub_title"
-                                                   name="homepage_about_sub_title" type="text"
-                                                   value="{{get_static_option('homepage_about_sub_title')}}"
-                                                   placeholder="{{__('Homepage About Subtitle')}}">
-                                        </div>
-
-                                        <div class="col-sm-6 mt-1">
-                                            <h6>If Any Link</h6>
-                                            <input class="form-control " id="homepage_about_link"
-                                                   name="homepage_about_link" type="text"
-                                                   value="{{get_static_option('homepage_about_link')}}"
-                                                   placeholder="{{__('Link')}}">
-                                        </div>
-
-                                        <div class="col-sm-12 mt-1">
-                                            <label for="textarea-counter">Video Embed URl</label>
-                                            <fieldset class="form-label-group mb-0">
-                                                <textarea class="form-control " id="homepage_about_video_url" rows="3"
-                                                          name="homepage_about_video_url"
-                                                          placeholder="Single or Multiple url of videos">{{get_static_option('homepage_about_video_url')}}</textarea>
-                                            </fieldset>
-                                        </div>
-                                        <div class="col-sm-12 mt-1">
-                                            <label for="textarea-counter">Description</label>
-                                            <fieldset class="form-label-group mb-0">
-                                                <textarea class="form-control " id="homepage_about_description" rows="4"
-                                                          name="homepage_about_description"
-                                                          placeholder="Short Description">{{get_static_option('homepage_about_description')}}</textarea>
-                                            </fieldset>
-                                        </div>
-
                                         <div class="col-12 pt-2">
                                             <p class="btn btn-light-primary">About Page Section On/Off</p>
                                             <div class="clearfix"></div>
-                                            <div
-                                                class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                                <h6>Header Section</h6>
+                                                <input type="checkbox" class="custom-control-input"
+                                                       name="about_page_header_section"
+                                                       @if (get_static_option('about_page_header_section')=='on') checked
+                                                       @endif id="about_page_header_section">
+                                                <label class="custom-control-label pl-2 pr-2"
+                                                       for="about_page_header_section">
+                                                    <span class="switch-icon-left"><i class="bx bx-show"></i></span>
+                                                    <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
+                                                </label>
+                                            </div>
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                                <h6>Footer Section</h6>
+                                                <input type="checkbox" class="custom-control-input"
+                                                       name="about_page_footer_section"
+                                                       @if (get_static_option('about_page_footer_section')=='on') checked
+                                                       @endif id="about_page_footer_section">
+                                                <label class="custom-control-label pl-2 pr-2"
+                                                       for="about_page_footer_section">
+                                                    <span class="switch-icon-left"><i class="bx bx-show"></i></span>
+                                                    <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
+                                                </label>
+                                            </div>
+
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                                <h6>Team Section</h6>
+                                                <input type="checkbox" class="custom-control-input"
+                                                       name="about_page_team_section"
+                                                       @if (get_static_option('about_page_team_section')=='on') checked
+                                                       @endif id="about_page_team_section">
+                                                <label class="custom-control-label pl-2 pr-2"
+                                                       for="about_page_team_section">
+                                                    <span class="switch-icon-left"><i class="bx bx-show"></i></span>
+                                                    <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
+                                                </label>
+                                            </div>
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                                <h6>Team Section</h6>
+                                                <input type="checkbox" class="custom-control-input"
+                                                       name="about_page_client_section"
+                                                       @if (get_static_option('about_page_client_section')=='on') checked
+                                                       @endif id="about_page_client_section">
+                                                <label class="custom-control-label pl-2 pr-2"
+                                                       for="about_page_client_section">
+                                                    <span class="switch-icon-left"><i class="bx bx-show"></i></span>
+                                                    <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
+                                                </label>
+                                            </div>
+
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                                <h6>Ads Section</h6>
+                                                <input type="checkbox" class="custom-control-input"
+                                                       name="about_page_ads_section"
+                                                       @if (get_static_option('about_page_ads_section')=='on') checked
+                                                       @endif id="about_page_ads_section">
+                                                <label class="custom-control-label pl-2 pr-2"
+                                                       for="about_page_ads_section">
+                                                    <span class="switch-icon-left"><i class="bx bx-show"></i></span>
+                                                    <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
+                                                </label>
+                                            </div>
+
+                                            {{--<div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
                                                 <h6>Main Section</h6>
                                                 <input type="checkbox" class="custom-control-input"
                                                        name="about_page_main_section"
@@ -76,10 +95,9 @@
                                                     <span class="switch-icon-left"><i class="bx bx-show"></i></span>
                                                     <span class="switch-icon-right"><i class="bx bx-hide"></i></span>
                                                 </label>
-                                            </div>
+                                            </div>--}}
 
-                                            <div
-                                                class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
+                                            <div class="custom-control custom-switch custom-control-inline mr-2 mb-1 pl-2">
                                                 <h6>Advantages Section</h6>
                                                 <input type="checkbox" class="custom-control-input"
                                                        name="about_page_advantages_section"
@@ -135,56 +153,87 @@
                                         </div>
 
                                         <div class="col-12 pt-2">
-                                            <p class="btn btn-light-primary">Main Section</p>
+                                            <p class="btn btn-light-primary">About Page Header Information</p>
                                         </div>
-                                        <div class="col-12 row">
-                                            <div class="col-sm-6 p-2">
-                                                <h6>Title</h6>
-                                                <input class="form-control " id="about_page_main_section_title"
-                                                       name="about_page_main_section_title" type="text"
-                                                       value="{{get_static_option('about_page_main_section_title')}}"
-                                                       placeholder="{{__('Section Title')}}">
-                                            </div>
-                                            <div class="col-sm-6 p-2">
-                                                <h6>Subtitle</h6>
-                                                <input class="form-control " id="about_page_main_section_subtitle"
-                                                       name="about_page_main_section_subtitle" type="text"
-                                                       value="{{get_static_option('about_page_main_section_subtitle')}}"
-                                                       placeholder="{{__('Section Subtitle')}}">
-                                            </div>
+                                        <div class="col-sm-6 mt-1">
+                                            <h6>Title</h6>
+                                            <input class="form-control " required id="aboutpage_header_title"
+                                                   name="aboutpage_header_title" type="text"
+                                                   value="{{$header->title}}"
+                                                   placeholder="{{__('About Title')}}">
+                                        </div>
+                                        <div class="col-sm-6 mt-1">
+                                            <h6>Subtitle</h6>
+                                            <input class="form-control " required id="aboutpage_header_subtitle"
+                                                   name="aboutpage_header_subtitle" type="text"
+                                                   value="{{$header->subtitle}}"
+                                                   placeholder="{{__('About Subtitle')}}">
+                                        </div>
 
-                                            <div class="col-sm-12">
-                                                <h6>Image <small><span>height=(1365px) width(1380px)</span></small></h6>
-
-                                                <div class="position-relative">
-                                                    <div id="main_holder" class="text-center p-1">
-                                                        @foreach(explode(',',get_static_option('about_page_main_section_image')) as $image)
-                                                        <img src="{{url('/').$image}}" alt="blog image" height="120px" width="130px">
-                                                        @endforeach
-                                                    </div>
-                                                    <div class="text-center">
+                                        <div class="col-sm-6 mt-1">
+                                            <h6>Image</h6>
+                                            <div class="position-relative">
+                                                <div id="header_holder" class="text-center p-1">
+                                                    <img src="{{$header->image}}"
+                                                         alt="blog image" height="120px" width="150px">
+                                                </div>
+                                                <div class="text-center">
                                                    <span class="input-group-btn text-center">
-                                                     <a id="main_lfm" data-input="main_thumbnail"
-                                                        data-preview="main_holder" class="btn btn-light-info">
-                                                         New
-                                                     </a>
-                                                       <a id="main_add_lfm" data-input="main_add_thumbnail"  data-preview="main_holder" class="btn-light-secondary btn">
-                                                         Add with Previous
+                                                     <a id="aboutpage_lfm" data-input="about_thumbnail" data-preview="header_holder"
+                                                        class="btn btn-primary">
+                                                       <i class="fa fa-picture-o"></i>
+                                                         Choose
                                                      </a>
                                                    </span>
-                                                        <input id="main_thumbnail" hidden type="text"  name="about_page_main_section_image" value="{{get_static_option('about_page_main_section_image')}}">
-                                                        <input id="main_add_thumbnail" hidden type="text"  name="about_page_main_section_image1">
-                                                    </div>
+                                                    <input id="about_thumbnail" hidden type="text" name="aboutpage_header_image"
+                                                           value="{{$header->image}}">
                                                 </div>
+
                                             </div>
-                                            <div class="col-sm-12 mt-1">
-                                                <label for="textarea-counter">Description</label>
-                                                <fieldset class="form-label-group mb-0">
-                                                <textarea class="form-control " id="about_page_main_description" rows="4"
-                                                          name="about_page_main_description"
-                                                          placeholder="Please enter meta tags data">{{get_static_option('about_page_main_description')}}</textarea>
-                                                </fieldset>
+                                        </div>
+
+                                        <div class="col-sm-12 mt-1">
+                                            <label for="textarea-counter">Description</label>
+                                            <fieldset class="form-label-group mb-0">
+                                                <textarea class="form-control " id="aboutpage_header_description" rows="4"
+                                                          name="aboutpage_header_description"
+                                                          placeholder="Short Description">{{$header->description}}</textarea>
+                                            </fieldset>
+                                        </div>
+
+                                        {{--Aboutpage Footer Information--}}
+                                        <div class="col-12 pt-3">
+                                            <p class="btn btn-light-primary">About Page Footer Information</p>
+                                        </div>
+                                        <div class="col-sm-6 mt-1">
+                                            <h6>Image</h6>
+                                            <div class="position-relative">
+                                                <div id="footer_holder" class="text-center p-1">
+                                                    <img src="{{$footer->image}}"
+                                                         alt="image" height="120px" width="150px">
+                                                </div>
+                                                <div class="text-center">
+                                                   <span class="input-group-btn text-center">
+                                                     <a id="aboutpage_footer_lfm" data-input="about_footer_thumbnail" data-preview="footer_holder"
+                                                        class="btn btn-primary">
+                                                       <i class="fa fa-picture-o"></i>
+                                                         Choose
+                                                     </a>
+                                                   </span>
+                                                    <input id="about_footer_thumbnail" hidden type="text" name="aboutpage_footer_image"
+                                                           value="{{$footer->image}}">
+                                                </div>
+
                                             </div>
+                                        </div>
+
+                                        <div class="col-sm-12 mt-1">
+                                            <label for="textarea-counter">Description</label>
+                                            <fieldset class="form-label-group mb-0">
+                                                <textarea class="form-control " id="aboutpage_footer_description" rows="4"
+                                                          name="aboutpage_footer_description"
+                                                          placeholder="Short Description">{{$footer->description}}</textarea>
+                                            </fieldset>
                                         </div>
 
                                         <div class="col-12 pt-2">
@@ -198,8 +247,7 @@
                                         </div>
 
                                         <div class="col-sm-6">
-                                            <h6>Image {{--<small><span>height=(600px) width(960px)</span></small>--}}</h6>
-
+                                            <h6>Image</h6>
                                             <div class="position-relative">
                                                 <div id="holder" class="text-center p-1">
                                                     <img src="{{get_static_option('about_page_advantage_image')}}"
@@ -388,11 +436,14 @@
             filebrowserUploadUrl: '/filemanager/upload?type=Files&_token='
         };
         $('#advantage_lfm').filemanager('image');
+        $('#aboutpage_lfm').filemanager('image');
+        $('#aboutpage_footer_lfm').filemanager('image');
         $('#office_lfm').filemanager('image');
         $('#office_add_lfm').filemanager('image');
         $('#main_lfm').filemanager('image');
         $('#main_add_lfm').filemanager('image');
-        CKEDITOR.replace('homepage_about_description', options);
+        CKEDITOR.replace('aboutpage_footer_description', options);
+        CKEDITOR.replace('aboutpage_header_description', options);
         CKEDITOR.replace('about_page_main_description', options);
 
         $('.repeater-default').repeater({

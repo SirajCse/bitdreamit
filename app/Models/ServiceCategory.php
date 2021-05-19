@@ -12,10 +12,10 @@ class ServiceCategory extends Model
     protected $table = 'service_categories';
     protected $fillable = ['name','image','slug','status','feature'];
 
-    public function services()
+    /*public function services()
     {
         return $this->HasMany(Services::class, 'categories_id', 'id');
-    }
+    }*/
 
     public function image()
     {

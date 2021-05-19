@@ -1,6 +1,6 @@
 <footer class="footer footer-light @if(isset($configData['footerType'])){{$configData['footerClass']}}@endif">
   <p class="clearfix mb-0">
-    <span class="float-left d-inline-block">{{date("Y")}} &copy; HTNCR</span>
+    <span class="float-left d-inline-block">{{date("Y")}} &copy; Bit Dream IT</span>
     <span class="float-right d-sm-inline-block d-none">Crafted with
       <i class="bx bxs-heart pink mx-50 font-small-3"></i>by
       <a class="text-uppercase" href="https://www.bitdreamit.com" target="_blank">BITDREAMIT</a>

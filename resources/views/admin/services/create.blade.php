@@ -36,11 +36,10 @@
 
                             <div class="form-group">
                                 <div class="controls">
-                                    <label>Slug</label>
-                                    <input type="text" id="slug" class="form-control" name="slug" placeholder="slug"  data-validation-required-message="This slug field is required">
+                                    <label>Subtitle</label>
+                                    <input type="text" id="subtitle" class="form-control" name="subtitle" placeholder="Subtitle" >
                                 </div>
                             </div>
-
 
                             <div class="position-relative ">
                                 <label for="textarea-counter">Short Description</label>
@@ -56,6 +55,103 @@
                                     <textarea class="form-control " id="description" rows="4" name="description" required placeholder="Please description"></textarea>
                                 </fieldset>
                             </div>
+
+                            <div class="position-relative pt-2 ">
+                                <label for="textarea-counter">Benefits</label>
+                                <fieldset class="form-label-group mb-0">
+                                    <div class="form repeater-default">
+                                        <div data-repeater-list="benefits">
+                                            <div class="row justify-content-between">
+                                                <div class="col-md-3 col-sm-12">
+                                                    <div class="form-group">
+                                                        <span class="input-group-text">Icon</span>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-md-7 col-sm-12">
+                                                    <div class="form-group">
+                                                        <span class="input-group-text ">Title</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                </div>
+                                            </div>
+                                            <div data-repeater-item>
+                                                <div class="row justify-content-between">
+                                                    <div class="col-md-3 col-sm-12">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="icon" placeholder="Icon">
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-7 col-sm-12">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control" name="title" placeholder="Title">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-12 form-group d-flex">
+                                                        <button
+                                                            class="btn btn-danger btn-sm text-nowrap"
+                                                            data-repeater-delete type="button">
+                                                            Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col p-0">
+                                                <button class="btn btn-primary btn-sm" data-repeater-create type="button">
+                                                    Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="position-relative pt-2 ">
+                                <label for="textarea-counter">FAQs</label>
+                                <fieldset class="form-label-group mb-0">
+                                    <div class="form repeater-default">
+                                        <div data-repeater-list="faqs">
+                                            <div data-repeater-item>
+                                                <div class="row justify-content-between">
+                                                    <div class="col-md-12 col-sm-12">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">Question</span>
+                                                            <input type="text" class="form-control" name="question" placeholder="Question">
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">Answer</span>
+                                                            <textarea type="text" class="form-control" name="answer" placeholder="Answer">
+
+                                                            </textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-12 form-group d-flex align-content-center">
+                                                        <button class="btn btn-danger btn-sm text-nowrap align-content-center" data-repeater-delete type="button">
+                                                            Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col p-0">
+                                                <button class="btn btn-primary btn-sm" data-repeater-create type="button">
+                                                    Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
                         </div>
                     </div>
 
@@ -82,8 +178,6 @@
                             </div>
                         </div>
                     </div>
-
-
                 </div>
                 <!-- Notification Widget Ends -->
                 <!-- Task App Widget Starts -->
@@ -149,31 +243,18 @@
 
                     <div class="card ">
                         <div class="card-header border-bottom">
-                            <h4 class="card-title d-flex align-items-center"> Category</h4>
+                            <h4 class="card-title d-flex align-items-center"> Icon</h4>
                         </div>
                         <div class="card-content pr-2 pl-2 pb-1 pt-1">
-                            <select class="form-control select2" id="category_id" name="categories_id">
+                            {{--<select class="form-control select2" id="category_id" name="categories_id">
                                 <option value="">Select Service Category</option>
                                 @foreach($service_category as $key => $value  )
                                     <option value="{{$key}}">{{$value}}</option>
                                 @endforeach
-                            </select>
+                            </select>--}}
+                            <input type="text"  class="form-control" name="icon" placeholder="icon"  data-validation-required-message="This icon field is required">
                         </div>
                     </div>
-
-                    <div class="card ">
-                        <div class="card-header border-bottom">
-                            <h4 class="card-title d-flex align-items-center"> FAQ</h4>
-                        </div>
-                        <div class="card-content pr-2 pl-2 pb-1 pt-1">
-                            <select class="form-control  select2" id="faqs" name="faqs_id">
-                                <option value="1">Published</option>
-                                <option value="2">Draft</option>
-                                <option value="3">Pending</option>
-                            </select>
-                        </div>
-                    </div>
-
                 </div>
 
             </div>
@@ -205,6 +286,7 @@
 @section('page-scripts')
     <script src="{{asset('backend/js/scripts/forms/select/form-select2.js')}}"></script>
     <script src="{{asset('backend/vendors/js/extensions/toastr.min.js')}}"></script>
+    <script src="{{asset('backend/vendors/js/forms/repeater/jquery.repeater.min.js')}}"></script>
     <script src="{{asset('vendor/laravel-filemanager/js/stand-alone-button.js')}}"></script>
 
     <script>
@@ -214,6 +296,17 @@
                 e.preventDefault();
                 $('#seo_unlock').removeAttr('hidden');
             });
+        });
+
+        $('.repeater-default').repeater({
+            show: function () {
+                $(this).slideDown();
+            },
+            hide: function (deleteElement) {
+                if (confirm('Are you sure you want to delete this element?')) {
+                    $(this).slideUp(deleteElement);
+                }
+            }
         });
 
         $("#title").keyup(function(){

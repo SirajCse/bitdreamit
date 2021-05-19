@@ -9,9 +9,9 @@ class PricePlan extends Model
 {
 	use HasFactory;
     protected $table = 'price_plans';
-    protected $fillable = ['title','price','type','status','feature','categories_id'];
+    protected $fillable = ['service_title','status','feature','price','note','title','info'];
 
-    public function category(){
+   /* public function category(){
         return $this->belongsTo('App\Models\PricePlanCategory','categories_id');
-    }
+    }*/
 }

@@ -18,14 +18,15 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8 offset-md-2">
-                            <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
+                            <form action='#' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
-                                    <h1>Timeline</h1>
+                                    <h1>{{$data_timeline->title}}</h1>
+                                    <p>{{$data_timeline->description}}</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -43,73 +44,24 @@
                 <div class="row">
                     <div class="col-md-6 offset-md-3">
                         <div class="timeline exp">
-                            <div class="tl-block wow fadeInUp" data-wow-delay="0">
-                                <div class="tl-time">
-                                    <h4>2014 - now</h4>
-                                </div>
-                                <div class="tl-bar">
-                                    <div class="tl-line"></div>
-                                </div>
-                                <div class="tl-message">
-                                    <div class="tl-icon">&nbsp;</div>
-                                    <div class="tl-main">
-                                        <h4 class="id-color">Chief Executive Officer
-                                        </h4>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="tl-block wow fadeInUp" data-wow-delay=".3s">
-                                <div class="tl-time">
-                                    <h4>2012 - 2014</h4>
-                                </div>
-                                <div class="tl-bar">
-                                    <div class="tl-line"></div>
-                                </div>
-                                <div class="tl-message">
-                                    <div class="tl-icon">&nbsp;</div>
-                                    <div class="tl-main">
-                                        <h4 class="id-color">Sr. Interior Designer
-                                        </h4>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                            @foreach ($data_timeline->timeline as $timeline)
+                                <div class="tl-block wow fadeInUp" data-wow-delay="0">
+                                    <div class="tl-time">
+                                        <h4>{{$timeline->date}}</h4>
+                                    </div>
+                                    <div class="tl-bar">
+                                        <div class="tl-line"></div>
+                                    </div>
+                                    <div class="tl-message">
+                                        <div class="tl-icon">&nbsp;</div>
+                                        <div class="tl-main">
+                                            <h4 class="id-color">{{$timeline->title}}</h4>
+                                            {{$timeline->description}}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="tl-block wow fadeInUp" data-wow-delay=".6s">
-                                <div class="tl-time">
-                                    <h4>2010 - 2012</h4>
-                                </div>
-                                <div class="tl-bar">
-                                    <div class="tl-line"></div>
-                                </div>
-                                <div class="tl-message">
-                                    <div class="tl-icon">&nbsp;</div>
-                                    <div class="tl-main">
-                                        <h4 class="id-color">Jr. Interior Designer
-                                        </h4>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tl-block wow fadeInUp" data-wow-delay=".9s">
-                                <div class="tl-time">
-                                    <h4>2008 - 2010</h4>
-                                </div>
-                                <div class="tl-bar">
-                                    <div class="tl-line"></div>
-                                </div>
-                                <div class="tl-message">
-                                    <div class="tl-icon">&nbsp;</div>
-                                    <div class="tl-main">
-                                        <h4 class="id-color">Interior Designer
-                                        </h4>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>

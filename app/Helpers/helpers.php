@@ -25,7 +25,7 @@ if (! function_exists('applClasses')) {
             'navbarType' => 'fixed',
             'isMenuCollapsed' => false,
             'footerType' => 'static',
-            'templateTitle' => 'HTNCR',
+            'templateTitle' => 'BDIT',
             'isCustomizer' => true,
             'isCardShadow' => true,
             'isScrollTop' => true,

@@ -1,6 +1,6 @@
 @extends('theme.layouts.layoutMaster')
 {{-- page title --}}
-@section('title','Home')
+@section('title','Our History')
 
 {{-- vendor styles --}}
 @section('vendor-styles')
@@ -18,15 +18,15 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8 offset-md-2">
                             <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
-                                    <h1>Our Story</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <h1>{{$data_history->title}}</h1>
+                                    <p>{{$data_history->description}}</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -44,28 +44,54 @@
                     <div class="col-md-12">
 
                         <ul class="timeline">
-                            <li>
-                                <div class="timeline-badge"></div>
-                                <div class="timeline-panel">
-                                    <div class="timeline-body">
-                                        <div class="row">
-                                            <div class="col-md-6 timeline-pic" data-bgimage="url({{asset('theme/images/history/1.jpg)">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="timeline-story">
-                                                    <h5>2002</h5>
-                                                    <div class="clearfix"></div>
-                                                    <h4>Begin with idea</h4>
-                                                    <p>
-                                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                                    </p>
+                            @foreach ($data_history->histories as $history)
+                                @if ($loop->index%2==0)
+                                    <li>
+                                        <div class="timeline-badge"></div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-body">
+                                                <div class="row">
+                                                    <div class="col-md-6 timeline-pic" data-bgimage="url({{$history->image}})">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="timeline-story">
+                                                            <h5>{{$history->date}}</h5>
+                                                            <div class="clearfix"></div>
+                                                            <h4>{{$history->title}}</h4>
+                                                            <p>
+                                                                {{$history->description}}
+                                                            </p>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="timeline-inverted">
+                                    </li>
+                                @else
+                                    <li class="timeline-inverted">
+                                        <div class="timeline-badge"></div>
+                                        <div class="timeline-panel">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="timeline-story">
+                                                        <h5>{{$history->date}}</h5>
+                                                        <div class="clearfix"></div>
+                                                        <h4>{{$history->title}}</h4>
+                                                        <p>
+                                                            {{$history->description}}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 timeline-pic" data-bgimage="url({{$history->image}})">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                @endif
+
+                            @endforeach
+
+                            {{--<li class="timeline-inverted">
                                 <div class="timeline-badge"></div>
                                 <div class="timeline-panel">
                                     <div class="row">
@@ -79,51 +105,11 @@
                                                 </p>
                                             </div>
                                         </div>
-                                        <div class="col-md-6 timeline-pic" data-bgimage="url({{asset('theme/images/history/2.jpg)">
+                                        <div class="col-md-6 timeline-pic" data-bgimage="url('theme/images/history/4.jpg')">
                                         </div>
                                     </div>
                                 </div>
-                            </li>
-                            <li>
-                                <div class="timeline-badge"></div>
-                                <div class="timeline-panel">
-                                    <div class="timeline-body">
-                                        <div class="row">
-                                            <div class="col-md-6 timeline-pic" data-bgimage="url({{asset('theme/images/history/3.jpg)">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="timeline-story">
-                                                    <h5>2002</h5>
-                                                    <div class="clearfix"></div>
-                                                    <h4>Begin with idea</h4>
-                                                    <p>
-                                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="timeline-inverted">
-                                <div class="timeline-badge"></div>
-                                <div class="timeline-panel">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="timeline-story">
-                                                <h5>2004</h5>
-                                                <div class="clearfix"></div>
-                                                <h4>Begin with idea</h4>
-                                                <p>
-                                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6 timeline-pic" data-bgimage="url({{asset('theme/images/history/4.jpg)">
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            </li>--}}
                         </ul>
 
                     </div>
@@ -139,7 +125,7 @@
                     </div>
 
                     <div class="col-md-4 text-lg-right text-sm-center">
-                        <a href="#" class="btn-custom capsule med">Let's do it!</a>
+                        <a href="{{route('home')}}" class="btn-custom capsule med">Let's do it!</a>
                     </div>
                 </div>
             </div>

@@ -36,10 +36,10 @@
                                     <th>Image</th>
                                     <th>Status</th>
                                     <th>Feature</th>
-                                    <th>Category</th>
-                                    <th>FAQs</th>
-                                    <th>Excerpt</th>
-                                    <th>Description</th>
+                                    {{--<th>Category</th>
+                                    <th>FAQs</th>--}}
+                                    {{--<th>Excerpt</th>
+                                    <th>Description</th>--}}
                                     <th>Time</th>
                                     <th>Action</th>
                                 </tr>
@@ -52,10 +52,10 @@
                                         <td><img src="{{$data->thumb()}}" class="mr-50" alt="Service" height="100"></td>
                                         <td>{{$data->status}}</td>
                                         <td>{{$data->feature}}</td>
-                                        <td>{{$data->category->name}}</td>
-                                        <td>{{$data->category->name}}</td>
-                                        <td>{!! $data->excerpt !!}</td>
-                                        <td>{!! $data->description !!}</td>
+                                        {{--<td>{{$data->category->name}}</td>--}}
+                                        {{--<td>{{$data->category->name}}</td>--}}
+                                        {{--<td>{!! $data->excerpt !!}</td>
+                                        <td>{!! $data->description !!}</td>--}}
                                         <td width="15%">{{$data->updated_at->diffForHumans()}}</td>
                                         <td width="2%" >
                                             <a href="{{route('admin.service.edit',$data->id)}}"><i class="bx bx-edit-alt"></i></a>

@@ -40,7 +40,7 @@ class BlogPostRequest extends FormRequest
             case 'PUT':
             case 'PATCH':
                 $rules['id'] = 'required|numeric';
-                $rules['title'] =  'required|string|max:191|unique:blogs,title,'.$this->blog->id;
+                $rules['title'] =  'required|string|max:191|unique:blogs,id,'.$this->blog->id;
                 break;
             default:
                     $rules['title'] =  'required|string|max:191|unique:blogs';

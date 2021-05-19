@@ -18,7 +18,7 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
@@ -26,7 +26,7 @@
                             <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
                                     <h1>Our Services</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <p style="display:none">Awsome Page Teaser Here</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -41,72 +41,17 @@
             <div class="container">
                 <div class="row">
 
+                    @foreach ($services as $service)
                     <div class="col-lg-4 col-md-6 col-sm-6 mb30">
                         <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-desktop"></i></div>
-                            <img src="{{asset('theme/images/services/1.jpg')}}" class="fp-image img-fluid" alt="">
+                            <div class="fp-icon"><i class="{{$service->icon}}"></i></div>
+                            <img src="{{asset(url('/').$service->image)}}" class="fp-image img-fluid" alt="">
                         </div>
 
-                        <h4>Website Design</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
+                        <h4>{{$service->title}}</h4>
+                        <p>{{$service->excerpt}}</p>
                     </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb30">
-                        <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-paper-plane-o"></i></div>
-                            <img src="{{asset('theme/images/services/2.jpg')}}" class="fp-image img-fluid" alt="">
-                        </div>
-
-                        <h4>Email Marketing</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb30">
-                        <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-line-chart"></i></div>
-                            <img src="{{asset('theme/images/services/3.jpg')}}" class="fp-image img-fluid" alt="">
-                        </div>
-
-                        <h4>Digital Analysis</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb30">
-                        <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-object-group"></i></div>
-                            <img src="{{asset('theme/images/services/4.jpg')}}" class="fp-image img-fluid" alt="">
-                        </div>
-
-                        <h4>Visual Editor</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb30">
-                        <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-hdd-o"></i></div>
-                            <img src="{{asset('theme/images/services/5.jpg')}}" class="fp-image img-fluid" alt="">
-                        </div>
-
-                        <h4>Backup &amp; Security</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb30">
-                        <div class="fp-wrap f-invert mb20">
-                            <div class="fp-icon"><i class="fa fa-comments-o"></i></div>
-                            <img src="{{asset('theme/images/services/6.jpg')}}" class="fp-image img-fluid" alt="">
-                        </div>
-
-                        <h4>IT Consultancy</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                    </div>
-
+                    @endforeach
                 </div>
             </div>
         </section>

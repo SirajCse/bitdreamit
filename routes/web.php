@@ -11,9 +11,12 @@ use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\ImageGalleryPageController;
 use App\Http\Controllers\Admin\KeyFeaturesController;
 use App\Http\Controllers\Admin\MediaUploadController;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PriceController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\StaticPageController;
+use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Admin\UserRoleManageController;
@@ -43,38 +46,33 @@ Route::view('/profile/password', 'profile.password')->middleware('auth');*/
     ->group(function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();
 });*/
-Route::get('/', [FrontendController::class,'index'])->name('home');
+//Route::get('/', [FrontendController::class,'index'])->name('home');
 
-Route::group(['middleware' => ['globalVariable']], function () {
-    /*Route::get('/', [FrontendController::class,'index'])->name('home');
-    Route::get('/contact', [FrontendController::class,'contact'])->name('contact');
-    Route::get('/schedule', [FrontendController::class,'schedule'])->name('schedule');
-    Route::get('/prices', [FrontendController::class,'prices'])->name('prices');*/
-/*Route::get('/', [FrontendController::class,'index'])->name('home');
-Route::get('/about', [FrontendController::class,'about'])->name('about');
-Route::get('/prices', [FrontendController::class,'prices'])->name('prices');
-Route::get('/contact', [FrontendController::class,'contact'])->name('contact');
-Route::get('/our-specialist', [FrontendController::class,'specialist'])->name('specialist');
-Route::get('/doctor/{doctor}', [FrontendController::class,'doctor'])->name('doctor.page');
-Route::get('/schedule', [FrontendController::class,'schedule'])->name('schedule');
-Route::get('/services', [FrontendController::class,'services'])->name('services');
-Route::get('/service/{service}', [FrontendController::class,'service'])->name('service.page');
-Route::get('/gallery', [FrontendController::class,'gallery'])->name('gallery');
-Route::get('/gallery-simple', [FrontendController::class,'gallery_simple'])->name('gallery.simple');
-Route::get('/shop-listing', [FrontendController::class,'shop_listing'])->name('shop.listing');
-Route::get('/shop-product', [FrontendController::class,'shop_product'])->name('shop.product');
-Route::get('/testimonials', [FrontendController::class,'testimonials'])->name('testimonials');
-Route::get('/blog', [FrontendController::class,'blog'])->name('blog');
-
-Route::get('/blogCategory/{category}', [FrontendController::class,'category'])->name('blog.post.category');
-Route::get('/blogAuthor/{author}', [FrontendController::class,'author'])->name('blog.post.author');
-Route::get('/blogTag/{tag}', [FrontendController::class,'tag'])->name('blog.post.tag');
-Route::get('/blog/{blog}', [FrontendController::class,'blog_post_page'])->name('blog.post.page');
-//Route::post('/blog/{post}/comments', ['uses' => 'CommentsController@store','as'   => 'blog.comments']);
-Route::get('/blog-grid', [FrontendController::class,'blog_grid'])->name('blog.grid');
-//Route::get('/blog-post-page', [FrontendController::class,'blog_post_page'])->name('blog.post.page');*/
-});
-
+/*Route::group(['middleware' => ['globalVariable']], function () {*/
+    Route::get('/', [FrontendController::class,'index'])->name('home');
+    Route::get('/contact-us', [FrontendController::class,'contact'])->name('contact.us');
+    Route::post('/contact-us', [FrontendController::class,'send_message'])->name('contact.send');
+    Route::get('/about-us', [FrontendController::class,'about'])->name('about.us');
+    Route::get('/careers', [FrontendController::class,'careers'])->name('careers');
+    Route::get('/counters', [FrontendController::class,'counters'])->name('counters');
+    Route::get('/faq', [FrontendController::class,'faq'])->name('faq');
+    Route::get('/gallery', [FrontendController::class,'gallery'])->name('gallery');
+    Route::get('/help-center', [FrontendController::class,'help_center'])->name('help.center');
+    Route::get('/intro', [FrontendController::class,'intro'])->name('intro');
+    Route::get('/news/{news}', [FrontendController::class,'news_single'])->name('news.single');
+    Route::get('/news', [FrontendController::class,'news'])->name('news');
+    Route::get('/our-history', [FrontendController::class,'our_history'])->name('our.history');
+    Route::get('/our-team', [FrontendController::class,'our_team'])->name('our.team');
+    Route::get('/pricing-plans', [FrontendController::class,'pricing_plans'])->name('pricing.plans');
+    Route::get('/progress-bar', [FrontendController::class,'progress_bar'])->name('progress.bar');
+    Route::get('/feature', [FrontendController::class,'feature'])->name('feature');
+    Route::get('/service/{service}', [FrontendController::class,'service_single'])->name('service.single');
+    Route::get('/service-icon-boxed', [FrontendController::class,'service_icon_boxed'])->name('service.icon.boxed');
+    Route::get('/service-icon', [FrontendController::class,'service_icon'])->name('service.icon');
+    Route::get('/service-image', [FrontendController::class,'service_image'])->name('service.image');
+    Route::get('/tabs', [FrontendController::class,'tabs'])->name('tabs');
+    Route::get('/timeline', [FrontendController::class,'timeline'])->name('timeline');
+/*});*/
 Route::middleware(['auth', 'verified'])
     ->group(function(){
         Route::get('/home', [HomeController::class,'index'])->name('dashboard');
@@ -187,6 +185,13 @@ Route::prefix('admin')
 
     Route::get('/home_page',[HomePageController::class,'home_setting'])->name('admin.homepage.setting');
     Route::post('/home_page',[HomePageController::class,'home_setting_update'])->name('admin.homepage.setting.update');
+
+    Route::get('/static_page',[StaticPageController::class,'index'])->name('admin.static.page');
+    Route::post('/history',[StaticPageController::class,'history_update'])->name('admin.static.history.update');
+    Route::post('/faqs',[StaticPageController::class,'faqs_update'])->name('admin.static.faqs.update');
+    Route::post('/timeline',[StaticPageController::class,'timeline_update'])->name('admin.static.timeline.update');
+    Route::resource('team', TeamController::class,['as' => 'admin'])->except('show');
+
     });
 
 //Blog
@@ -194,8 +199,15 @@ Route::prefix('admin')
     ->middleware(['auth','role:ADMIN|SUPER-ADMIN|BLOG'])
     ->group(function () {
     Route::resource('blog/category', BlogCategoryController::class,['as' => 'admin.blog'])->except('show');
-    /*Route::resource('blog/tag', BlogCategoryController::class,['as' => 'admin.blog'])->except('show');*/
+    //Route::resource('blog/tag', BlogCategoryController::class,['as' => 'admin.blog'])->except('show');
     Route::resource('blog', BlogController::class,['as' => 'admin'])->except('show');
+    });
+
+//News
+Route::prefix('admin')
+    ->middleware(['auth','role:ADMIN|SUPER-ADMIN'])
+    ->group(function () {
+        Route::resource('news', NewsController::class,['as' => 'admin'])->except('show');
     });
 
 
@@ -216,7 +228,7 @@ Route::prefix('admin')
         Route::post('price_category/store',[PriceController::class,'category_store'])->name('admin.price.category.store');
         Route::post('price_category/update',[PriceController::class,'category_update'])->name('admin.price.category.update');
         Route::post('price_category/delete/{id}',[PriceController::class,'category_delete'])->name('admin.price.category.delete');
-        Route::resource('price', PriceController::class,['as' => 'admin'])->except('show','edit','create');
+        Route::resource('price', PriceController::class,['as' => 'admin'])->except('show','create');
     });
 
 //Image Gallery
@@ -235,6 +247,7 @@ Route::prefix('admin')
     ->middleware(['auth','role:ADMIN|SUPER-ADMIN|DEPARTMENT'])
     ->group(function () {
         Route::resource('department', DepartmentPageController::class,['as' => 'admin'])->except('show','edit','create');
+        Route::get('doctor/schedule',[DoctorPageController::class,'generateSchedule'])->name('admin.doctor_list.schedule');
         Route::resource('doctor_list', DoctorPageController::class,['as' => 'admin'])->except('show');
         Route::resource('expertise_area', ExpertiseAreaController::class,['as' => 'admin'])->except('show','edit','create');
         Route::resource('doctor_degree', DegreeController::class,['as' => 'admin'])->except('show','edit','create');

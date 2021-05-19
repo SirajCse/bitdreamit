@@ -20,66 +20,50 @@
                             <li>
                                 <a href="{{route('home')}}">Home</a>
                             </li>
+                            <li><a href="{{route('about.us')}}">About Us</a></li>
                             <li>
                                 <a href="#">Company</a>
                                 <ul>
-                                    <li><a href="about-us.html">About Us</a></li>
-                                    <li><a href="our-team.html">Our Team</a></li>
-                                    <li><a href="our-history.html">Our History</a></li>
-                                    <li><a href="faq.html">FAQs</a></li>
-                                    <li><a href="careers.html">Careers</a></li>
+                                    <li><a href="{{route('our.team')}}">Our Team</a></li>
+                                    <li><a href="{{route('our.history')}}">Our History</a></li>
+                                    <li><a href="{{route('faq')}}">FAQs</a></li>
+                                    <li><a href="{{route('careers')}}">Careers</a></li>
                                 </ul>
                             </li>
                             <li>
                                 <a href="#">Services</a>
                                 <ul>
-                                    <li><a href="service-single.html">Service Single</a></li>
-                                    <li><a href="services-image.html">Services Images</a></li>
-                                    <li><a href="services-icon.html">Services Icon</a></li>
-                                    <li><a href="services-icon-boxed.html">Services Icon Boxed</a></li>
-                                    <li>
-                                        <a href="#">Services</a>
-                                        <ul>
-                                            <li><a href="service-single.html">Service Single</a></li>
-                                            <li><a href="services-image.html">Services Images</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="services-carousel.html">Services Carousel</a></li>
-                                    <li><a href="pricing-plans.html">Pricing Plans</a></li>
+                                    <li><a href="{{route('feature')}}">All Services</a></li>
+                                    <li><a href="{{route('service.image')}}">Services Images</a></li>
+                                    <li><a href="{{route('pricing.plans')}}">Pricing Plans</a></li>
                                 </ul>
                             </li>
                             <li>
-                                <a href="#">Pages</a>
-                                <ul>
-                                    <li><a href="news.html">News</a></li>
-                                    <li><a href="gallery.html">Gallery</a></li>
-                                    <li><a href="login.html">Login</a></li>
-                                    <li><a href="login-2.html">Login 2</a></li>
-                                    <li><a href="register.html">Register</a></li>
-                                    <li><a href="contact-us.html">Contact Us</a></li>
-                                </ul>
+                                <a href="{{route('news')}}">News</a>
                             </li>
                             <li>
-                                <a href="#">Elements</a>
-                                <ul>
-                                    <li><a href="icons-font-awesome.html">Font Awesome Icons</a></li>
-                                    <li><a href="icons-elegant.html">Elegant Icons</a></li>
-                                    <li><a href="icons-etline.html">Etline Icons</a></li>
-                                    <li><a href="alerts.html">Alerts</a></li>
-                                    <li><a href="accordion.html">Accordion</a></li>
-                                    <li><a href="modal.html">Modal</a></li>
-                                    <li><a href="progress-bar.html">Progress Bar</a></li>
-                                    <li><a href="tabs.html">Tabs</a></li>
-                                    <li><a href="tabs.html">Timeline</a></li>
-                                    <li><a href="counters.html">Counters</a></li>
-                                </ul>
+                                <a href="{{route('intro')}}">Intro</a>
                             </li>
+
+                            <li>
+                                <a href="{{route('gallery')}}">Gallery</a>
+                            </li>
+                            <li>
+                                <a href="{{route('contact.us')}}">Contact Us</a>
+                                <ul>
+                                    <li><a href="{{route('contact.us')}}">Contact Us</a></li>
+                                    {{--<li><a href="{{route('progress.bar')}}">Progress</a></li>
+                                    <li><a href="{{route('tabs')}}">Tabs</a></li>--}}
+                                    <li><a href="{{route('timeline')}}">Timeline</a></li>
+                                    {{--<li><a href="{{route('counters')}}">Counters</a></li>--}}
+                                </ul>
                         </ul>
                     </div>
+
                     <div class="align-self-center ml-auto header-col-right">
-                        <a class="btn-custom" href="#"><i class="fa fa-arrow-down"></i> Buy Now</a>
                         <span id="menu-btn"></span>
                     </div>
+
                     <div class="clearfix"></div>
                 </div>
             </div>

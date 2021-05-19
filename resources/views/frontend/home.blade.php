@@ -655,8 +655,8 @@
                                     you've given. You were special to a part of our lives for the year we knew you all.
                                     You were
                                     very caring. Nurses like you are never forgotten. I just can't thank you enough.</p>
-                                <p><span class="review-author">- Joseph Dunbar,</span> <span
-                                        class="review-author-position">Carpenter</span>
+                                <p><span class="review-author">- Anower Hossin,</span> <span
+                                        class="review-author-position">CEO Hypertension & Research Center</span>
                                 </p>
                             </div>
                             <div class="review">
@@ -665,8 +665,8 @@
                                     patient but a visitor. I have only positive things to say about the nurses at MedEra
                                     here in
                                     infusion and also on the 4th Floor.</p>
-                                <p><span class="review-author">- Steven Roa,</span> <span
-                                        class="review-author-position">Businesswoman</span>
+                                <p><span class="review-author">- Lokman Hossin,</span> <span
+                                        class="review-author-position">CEO Typre Express BD</span>
                                 </p>
                             </div>
                             <div class="review">

@@ -16,9 +16,10 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $all_services = Services::with('category')->get();
-        $service_category = ServiceCategory::where(['status' => 'publish'])->get();
-        return view('admin.services.index')->with(['all_services' => $all_services, 'service_category' => $service_category]);
+        $all_services = Services::all();
+        /*$service_category = ServiceCategory::where(['status' => 'publish'])->get();*/
+        return view('admin.services.index')
+            ->with(['all_services' => $all_services/*, 'service_category' => $service_category*/]);
     }
 
     /**
@@ -28,8 +29,8 @@ class ServiceController extends Controller
      */
     public function create()
     {
-        $service_category = ServiceCategory::where('status','on')->pluck('name','id')->all();
-        return view('admin.services.create')->with(['service_category' => $service_category]);
+        //$service_category = ServiceCategory::where('status','on')->pluck('name','id')->all();
+        return view('admin.services.create')/*->with(['service_category' => $service_category])*/;
     }
 
     /**
@@ -40,14 +41,16 @@ class ServiceController extends Controller
      */
     public function store(Request $request)
     {
-        //dd(redirect());
+        //dd($request);
         $data=$this->validate($request, [
             'title' => 'required|unique:services|string|max:191',
+            'subtitle' => 'nullable|string|max:191',
             'slug' => 'nullable|string|max:191',
             'image' => 'nullable|string|max:191',
-            'categories_id' => 'required|numeric',
-            'faqs_id' => 'nullable|numeric',
-            'order' => 'nullable|numeric',
+            'icon' => 'nullable|string|max:191',
+            'benefits' => 'nullable|array',
+            'faqs' => 'nullable|array',
+            /*'order' => 'nullable|numeric',*/
             'status' => 'nullable|string|max:191',
             'feature' => 'nullable|string|max:191',
             'excerpt' => 'required|string',
@@ -56,9 +59,10 @@ class ServiceController extends Controller
             'meta_description' => 'nullable|string',
         ]);
 
-        //dd($data);
+        $data['benefits']=json_encode($request['benefits']);
+        $data['faqs']=json_encode($request['faqs']);
 
-        $data['slug']=!empty($data['slug']) ? \Str::slug($data['slug']) : \Str::slug($data['title']);
+        $data['slug']=\Str::slug($data['title']);
 
         Services::create($data);
         return redirect()->route('admin.service.index');
@@ -83,10 +87,7 @@ class ServiceController extends Controller
      */
     public function edit(Services $service)
     {
-        //$service=Services::findOrFail($id);
-        //dd($service);
-        $service_category = ServiceCategory::where('status','on')->pluck('name','id')->all();
-        return view('admin.services.edit')->with(['service_category' => $service_category,'service' => $service]);
+        return view('admin.services.edit')->with(['service' => $service]);
     }
 
     /**
@@ -98,14 +99,16 @@ class ServiceController extends Controller
      */
     public function update(Request $request, Services $service)
     {
-        //dd($request);
+
         $data=$this->validate($request, [
-            'title' => 'required|string|max:191',
+            'title' => 'required|string|max:191|unique:services,title,'.$service->id,
+            'subtitle' => 'nullable|string|max:191',
             'slug' => 'nullable|string|max:191',
             'image' => 'nullable|string|max:191',
-            'categories_id' => 'required|numeric',
-            'faqs_id' => 'nullable|numeric',
-            'order' => 'nullable|numeric',
+            'icon' => 'nullable|string|max:191',
+            'benefits' => 'nullable|array',
+            'faqs' => 'nullable|array',
+            /*'order' => 'nullable|numeric',*/
             'status' => 'nullable|string|max:191',
             'feature' => 'nullable|string|max:191',
             'excerpt' => 'required|string',
@@ -113,9 +116,11 @@ class ServiceController extends Controller
             'meta_tags' => 'nullable|string',
             'meta_description' => 'nullable|string',
         ]);
-        $data['slug']=!empty($data['slug']) ? \Str::slug($data['slug']) : \Str::slug($data['title']);
+
+        $data['benefits']=json_encode($request['benefits']);
+        $data['faqs']=json_encode($request['faqs']);
+        $data['slug']=\Str::slug($data['title']);
         Services::where('id',$service->id)->update($data);
-        //$service->update($data); not work
         return redirect()->route('admin.service.index');
     }
 

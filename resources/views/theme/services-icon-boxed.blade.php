@@ -18,7 +18,7 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
@@ -26,7 +26,7 @@
                             <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
                                     <h1>Our Services</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <p style="display:none">Awsome Page Teaser Here</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -115,7 +115,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-6">
-                        <h2><span class="id-color">Call us</span> for further information. Bluetec customer care is here to help you <span class="id-color">anytime</span>. </h2>
+                        <h2><span class="id-color">Call us</span> for further information. Bit Dream IT customer care is here to help you <span class="id-color">anytime</span>. </h2>
                         <p class="lead">We're available for 24 hours!</p>
                     </div>
 
@@ -126,10 +126,10 @@
 									Call Us Now
 								</span>
                             <span class="pnb-num">
-									1 200 333 800
+									{{get_static_option('contact_phone')}}
 								</span>
                         </div>
-                        <a href="#" class="btn-custom capsule med">Contact Us</a>
+                        <a href="{{route('contact.us')}}" class="btn-custom capsule med">Contact Us</a>
                     </div>
                 </div>
             </div>

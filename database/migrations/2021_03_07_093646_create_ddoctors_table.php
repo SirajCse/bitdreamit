@@ -22,9 +22,11 @@ class CreateDdoctorsTable extends Migration
             $table->text('short_details')->nullable();
             $table->text('details')->nullable();
             $table->string('status')->nullable();
+            $table->string('feature')->nullable();
             $table->string('social_media')->nullable();
             $table->string('schedule')->nullable();
             $table->string('specialist')->nullable();
+            $table->string('designation')->nullable();
             $table->string('degree')->nullable();
             $table->string('office')->nullable();
             $table->string('area_of_expertise')->nullable();
@@ -38,6 +40,8 @@ class CreateDdoctorsTable extends Migration
             $table->string('thursday')->nullable();
             $table->string('friday')->nullable();
             $table->string('time')->nullable();
+            $table->string('meta_tags')->nullable();
+            $table->string('meta_description')->nullable();
             $table->timestamps();
         });
     }

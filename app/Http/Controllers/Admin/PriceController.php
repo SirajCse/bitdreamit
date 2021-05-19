@@ -18,9 +18,7 @@ class PriceController extends Controller
      */
     public function index()
     {
-        $all_price_plan = PricePlan::with('category')->get();
-        $all_price_plan_category = PricePlanCategory::pluck('name','id')->all();
-        return view('admin.price.index')->with(['all_price_plan' => $all_price_plan,'all_price_plan_category' => $all_price_plan_category]);
+        return view('admin.price.index')->with(['all_price_plan' => PricePlan::all()]);
     }
 
     /**
@@ -39,10 +37,28 @@ class PriceController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(PriceRequest $request)
+    public function store(Request $request)
     {
+
+        $result=array();
+        $result['status']='off';
+        $result['feature']='off';
         $data=$request->all();
-        PricePlan::create($data);
+
+        $result['service_title']=$data['service_title'];
+        $result['status']=$data['status'];
+        $result['feature']=$data['feature'];
+
+        $result['price']=json_encode( ['basic_monthly'=>$data['basic_monthly'],'basic_yearly'=>$data['basic_yearly'],
+                                     'premium_monthly'=>$data['premium_monthly'],'premium_yearly'=>$data['premium_yearly'],
+                                    'business_monthly'=>$data['business_monthly'],'business_yearly'=>$data['business_yearly']]
+
+        );
+        $result['note']=json_encode( ['basic_note'=>$data['basic_note'],'premium_note'=>$data['premium_note'],'business_note'=>$data['business_note']]);
+        $result['title']=json_encode( ['basic_title'=>$data['basic_title'],'premium_title'=>$data['premium_title'],'business_title'=>$data['business_title']]);
+        $result['info']=json_encode($data['information']);
+
+        PricePlan::create($result);
         return redirect()->route('admin.price.index');
     }
 
@@ -65,7 +81,13 @@ class PriceController extends Controller
      */
     public function edit($id)
     {
-        //
+        $price_plan = PricePlan::findOrFail($id);
+        return view('admin.price.edit')->with(['price_plan' => $price_plan,
+            'title' => json_decode($price_plan->title),
+            'price' => json_decode($price_plan->price),
+            'note' => json_decode($price_plan->note),
+            'info' => json_decode($price_plan->info)
+        ]);
     }
 
     /**
@@ -75,18 +97,28 @@ class PriceController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(PriceRequest $request, $id)
+    public function update(Request $request, $id)
     {
+        $result=array();
+        $result['status']='off';
+        $result['feature']='off';
         $data=$request->all();
 
-        if (!isset($data['status'])) {
-            $data['status']='off';
-        }
-        if (!isset($data['feature'])) {
-            $data['feature']='off';
-        }
+        $result['service_title']=$data['service_title'];
+        $result['status']=$data['status'];
+        $result['feature']=$data['feature'];
 
-        PricePlan::find($data['id'])->update($data);
+        $result['price']=json_encode( ['basic_monthly'=>$data['basic_monthly'],'basic_yearly'=>$data['basic_yearly'],
+                'premium_monthly'=>$data['premium_monthly'],'premium_yearly'=>$data['premium_yearly'],
+                'business_monthly'=>$data['business_monthly'],'business_yearly'=>$data['business_yearly']]
+
+        );
+        $result['note']=json_encode( ['basic_note'=>$data['basic_note'],'premium_note'=>$data['premium_note'],'business_note'=>$data['business_note']]);
+        $result['title']=json_encode( ['basic_title'=>$data['basic_title'],'premium_title'=>$data['premium_title'],'business_title'=>$data['business_title']]);
+        $result['info']=json_encode($data['information']);
+
+        PricePlan::findOrfail($id)->update($result);
+
         return redirect()->route('admin.price.index');
     }
 

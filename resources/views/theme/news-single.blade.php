@@ -18,14 +18,14 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
-                        <div class="col-md-8 offset-md-2">
-                            <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
+                        <div class="col-md-10 offset-md-1">
+                            <form action='#' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
-                                    <h1>News Single</h1>
+                                    <h1>{{$news->title}}</h1>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -40,29 +40,17 @@
         <section class="no-top">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-md-9">
                         <div class="blog-read">
 
-                            <img alt="" src="{{asset('theme/images/news/1.jpg')}}" class="img-fullwidth">
+                            <img alt="" src="{{asset(url('/').$news->image)}}" class="img-fullwidth mx-auto d-block" style="width:auto;height: 300px">
 
                             <div class="post-text">
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-                                    consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-                                    est laborum.</p>
+                                {!! $news->content !!}
 
-                                <blockquote>Design can be art. Design can be simple. That’s why it’s so complicated. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</blockquote>
-
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-                                    consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-                                    est laborum.</p>
-
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-                                    consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
-                                    est laborum.</p>
-
-                                <span class="post-date">April 1, 2018</span>
-                                <span class="post-comment">1</span>
-                                <span class="post-like">181</span>
+                                <span class="post-date">{{$news->created_at->diffForHumans()}}</span>
+                                {{--<span class="post-comment">1</span>
+                                <span class="post-like">181</span>--}}
 
                             </div>
 
@@ -70,7 +58,7 @@
 
                         <div class="spacer-single"></div>
 
-                        <div id="blog-comment">
+                        {{--<div id="blog-comment">
                             <h4>Comments (5)</h4>
 
                             <div class="spacer-half"></div>
@@ -171,45 +159,50 @@
                                     </form>
                                 </div>
                             </div>
-                        </div>
+                        </div>--}}
 
                     </div>
 
-                    <div id="sidebar" class="col-md-4">
+                    <div id="sidebar" class="col-md-3">
                         <div class="widget widget-post">
                             <h4>Recent Posts</h4>
                             <div class="small-border"></div>
                             <ul>
-                                <li><span class="date">10 Jun</span><a href="#">6 Make Mobile Website Faster</a></li>
-                                <li><span class="date">22 Jun</span><a href="#">Experts Web Design Tips</a></li>
-                                <li><span class="date">20 Jun</span><a href="#">Importance Of Web Design</a></li>
-                                <li><span class="date">12 Jun</span><a href="#">Avoid These Erros In UI Design</a></li>
-
+                                @foreach ($recent as $recent_post)
+                                    <li><span class="date">{{$recent_post->created_at->diffForHumans()}}</span>
+                                        <a href="{{route('news.single',$recent_post->slug)}}">{{Str::limit($recent_post->title, 35, '...')}}</a></li>
+                                @endforeach
                             </ul>
                         </div>
 
-                        <div class="widget widget-text">
+                        {{--<div class="widget widget-text">
                             <h4>About Us</h4>
                             <div class="small-border"></div>
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas
                             sit aspernatur aut odit aut fugit, sed quia consequuntur magni
-                        </div>
+                        </div>--}}
                         <div class="widget widget_tags">
                             <h4>Tags</h4>
                             <div class="small-border"></div>
                             <ul>
-                                <li><a href="#link">Art</a></li>
-                                <li><a href="#link">Application</a></li>
-                                <li><a href="#link">Design</a></li>
-                                <li><a href="#link">Entertainment</a></li>
-                                <li><a href="#link">Internet</a></li>
-                                <li><a href="#link">Marketing</a></li>
-                                <li><a href="#link">Multipurpose</a></li>
-                                <li><a href="#link">Music</a></li>
-                                <li><a href="#link">Print</a></li>
-                                <li><a href="#link">Programming</a></li>
-                                <li><a href="#link">Responsive</a></li>
-                                <li><a href="#link">Website</a></li>
+                                @foreach ($news->tags->pluck('name','slug') as $slug=>$name)
+                                    <li><a href="{{route('news').'?term='.$slug}}">{{$name}}</a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+
+                        <div class="widget widget_tags">
+                            <h4>Archives</h4>
+                            <div class="small-border"></div>
+                            <ul>
+                                @foreach($archives as $archive)
+                                    <li>
+                                        <a href="{{ route('news', ['month' => $archive->month, 'year' => $archive->year]) }}">
+                                            {{ month_name($archive->month) . " " . $archive->year }}
+                                            <sup> <span class="badge badge-light">{{ $archive->post_count }}</span></sup>
+                                        </a>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
 

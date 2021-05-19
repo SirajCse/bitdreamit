@@ -18,7 +18,7 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
@@ -26,7 +26,7 @@
                             <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
                                     <h1>Contact Us</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <p style="display:none">Awsome Page Teaser Here</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -45,7 +45,8 @@
                     <div class="col-lg-8 offset-md-2 mb-sm-30">
                         <h3>Do you have any question?</h3>
 
-                        <form name="contactForm" id="contact_form" class="form-border" method="post" action="email.php">
+                        <form  action="{{route('contact.send')}}" method="POST" class="form-border"  >
+                            @csrf
                             <div class="field-set">
                                 <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" />
                             </div>
@@ -55,7 +56,7 @@
                             </div>
 
                             <div class="field-set">
-                                <input type="text" name="phone" id="phone" class="form-control" placeholder="Your Phone" />
+                                <input type="text" name="subject" id="subject" class="form-control" placeholder="Your Subject" />
                             </div>
 
                             <div class="field-set">
@@ -65,10 +66,20 @@
                             <div class="spacer-half"></div>
 
                             <div id="submit">
-                                <input type="submit" id="send_message" value="Submit Form" class="btn btn-custom" />
+                                <button type="submit" class="btn btn-primary btn btn-custom text-center mt-1">{{__('Save')}}</button>
                             </div>
-                            <div id="mail_success" class="success">Your message has been sent successfully.</div>
-                            <div id="mail_fail" class="error">Sorry, error occured this time sending your message.</div>
+                            @if (\Session::has('success'))
+                                <div class="alert success alert-success">
+                                       {!! \Session::get('success') !!}
+                                </div>
+                            @endif
+
+                            @if (\Session::has('fail'))
+                                <div class="alert success alert-danger">
+                                    {!! \Session::get('fail') !!}
+                                </div>
+                            @endif
+
                         </form>
                     </div>
 
@@ -76,25 +87,14 @@
 
                     <div class="col-lg-8 offset-md-2 mb30">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-6 offset-md-3">
                                 <div class="padding40 bg-color-2 text-light box-rounded">
-                                    <h3>US Office</h3>
+                                    <h3>Office</h3>
                                     <address class="s1">
-                                        <span><i class="fa fa-map-marker fa-lg"></i>08 W 36th St, New York, NY 10001</span>
-                                        <span><i class="fa fa-phone fa-lg"></i>+1 333 9296</span>
-                                        <span><i class="fa fa-envelope-o fa-lg"></i><a href="mailto:contact@example.com">contact@example.com</a></span>
-                                        <span><i class="fa fa-file-pdf-o fa-lg"></i><a href="#">Download Brochure</a></span>
-                                    </address>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="padding40 bg-color-3 text-light box-rounded">
-                                    <h3>AU Office</h3>
-                                    <address class="s1">
-                                        <span><i class="fa fa-map-marker fa-lg"></i>100 Mainstreet Center, Sydney</span>
-                                        <span><i class="fa fa-phone fa-lg"></i>+61 333 9296</span>
-                                        <span><i class="fa fa-envelope-o fa-lg"></i><a href="mailto:contact@example.com">contact@example.com</a></span>
+                                        <span><i class="fa fa-map-marker fa-lg"></i>{{get_static_option('contact_address')}}</span>
+                                        <span><i class="fa fa-phone fa-lg"></i>{{get_static_option('contact_phone')}}</span>
+                                        <span><i class="fa fa-envelope-o fa-lg"></i><a href="mailto:{{get_static_option('contact_email')}}">
+                                                {{get_static_option('contact_email')}}</a></span>
                                         <span><i class="fa fa-file-pdf-o fa-lg"></i><a href="#">Download Brochure</a></span>
                                     </address>
                                 </div>

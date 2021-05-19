@@ -12,7 +12,6 @@ use App\Models\SocialIcons;
 use App\Models\Widgets;
 use Closure;
 use Illuminate\Http\Request;
-
 class GlobalVariableMiddleware
 {
     /**

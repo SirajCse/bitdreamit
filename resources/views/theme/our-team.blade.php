@@ -1,6 +1,6 @@
 @extends('theme.layouts.layoutMaster')
 {{-- page title --}}
-@section('title','Home')
+@section('title','Team Member')
 
 {{-- vendor styles --}}
 @section('vendor-styles')
@@ -18,15 +18,15 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8 offset-md-2">
-                            <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
+                            <form action='#' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
                                     <h1>Our Team</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <p>We are friendly with everyone for every moment</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -41,8 +41,8 @@
         <section class="no-top pos-top relative">
             <div class="container">
                 <div class="row">
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
+                    @foreach ($teams as $member)
+                        <div class="col-lg-3 col-md-6 col-sm-6 mb30">
                         <div class="f-profile text-center">
                             <div class="fp-wrap f-invert">
                                 <div class="fpw-overlay">
@@ -56,168 +56,20 @@
                                     </div>
                                 </div>
                                 <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/1.jpg')}}" class="fp-image img-fluid" alt="">
+                                <img src="{{asset(url('/').$member->profile_image)}}" class="fp-image img-fluid w-100 h-100" alt="">
                             </div>
 
-                            <h4>Fynley Wilkinson</h4>
-                            Chief Creative Officer
+                            <h4>{{$member->name}}</h4>
+                            {{$member->designation}}<br>
+                            @foreach(explode(',',$member->area_of_expertise) as $expert)
+                                <span class="badge badge-secondary">
+                                    {{ucwords($expert)}}
+                                </span>
+                            @endforeach
+                            {{--<span class="badge badge-light-success">{{$member->area_of_expertise}}</span>--}}
                         </div>
                     </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/2.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Myra Welsh</h4>
-                            Chief Technology Officer
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/3.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Aysha Shepard</h4>
-                            Chief Executive Officer
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/4.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Robyn Peel</h4>
-                            Director of Finance
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/5.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Kieran Monaghan</h4>
-                            Director of Development
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/6.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Daniela Beattie</h4>
-                            Director of Client Services
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/7.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Nabila Zuniga</h4>
-                            Senior Developer
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb30">
-                        <div class="f-profile text-center">
-                            <div class="fp-wrap f-invert">
-                                <div class="fpw-overlay">
-                                    <div class="fpwo-wrap">
-                                        <div class="fpwow-icons">
-                                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
-                                            <a href="#"><i class="fa fa-google-plus fa-lg"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="fpw-overlay-btm"></div>
-                                <img src="asset('theme/images/team/8.jpg')}}" class="fp-image img-fluid" alt="">
-                            </div>
-
-                            <h4>Malaki Webber</h4>
-                            Senior Developer
-                        </div>
-                    </div>
-
+                    @endforeach
 
                 </div>
 
@@ -229,11 +81,11 @@
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-md-8 mb-sm-30 text-lg-left text-sm-center">
-                        <h3 class="no-bottom">Awesomeness begin here. Are you ready?</h3>
+                        <h3 class="no-bottom">Latest news begin here. Are you ready?</h3>
                     </div>
 
                     <div class="col-md-4 text-lg-right text-sm-center">
-                        <a href="#" class="btn-custom capsule med">Let's do it!</a>
+                        <a href="{{route('news')}}" class="btn-custom capsule med">Let's do it!</a>
                     </div>
                 </div>
             </div>

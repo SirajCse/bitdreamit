@@ -18,7 +18,7 @@
         <div id="top"></div>
 
         <!-- section begin -->
-        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom">
+        <section id="subheader" data-bgimage="url({{asset('theme/images/background/5.png')}} bottom" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;" style="background: url({{asset('theme/images/background/5.png')}}) center bottom / cover;">
             <div class="center-y relative text-center" data-scroll-speed="4">
                 <div class="container">
                     <div class="row">
@@ -26,7 +26,7 @@
                             <form action='blank.php' class="row" id='form_subscribe' method="post" name="myForm">
                                 <div class="col-md-12 text-center">
                                     <h1>Pricing Plan</h1>
-                                    <p>Awsome Page Teaser Here</p>
+                                    <p>We are helpful with your client's</p>
                                 </div>
                                 <div class="clearfix"></div>
                             </form>
@@ -39,18 +39,38 @@
 
 
         <!-- section begin -->
-        <section class="no-top" data-bgimage="url({{asset('theme/images/background/6.png')}} top">
-            <div class="container">
+        @foreach($all_price_plan as $price_plan)
+            @php
+                $price_plan_title = json_decode($price_plan->title);
+                $price_plan_price = json_decode($price_plan->price);
+                $price_plan_note = json_decode($price_plan->note);
+                $price_plan_info = json_decode($price_plan->info);
+
+           // dd($price_plan_info);
+            @endphp
+        <section class="no-top" data-bgimage="url({{asset('theme/images/background/6.png')}}) top" {{--data-bgimage="url({{asset('theme/images/background/6.png')}} top"--}}>
+            <div class="container " id="hosting-service">{{--{{Str::slug('$price_plan->service_title', '-')}}--}}
                 <div class="row">
-                    <div class="col text-center">
-                        <div class="switch-set">
-                            <div>Monthly</div>
-                            <div><input id="sw-1" class="switch" type="checkbox" /></div>
-                            <div>Yearly</div>
-                            <div class="spacer-20"></div>
+                    @if ($loop->first)
+                        <div class="col text-center">
+                            <div class="switch-set">
+                                <div>Monthly</div>
+                                <div>
+                                    <input id="sw-1" class="switch" type="checkbox" /></div>
+                                <div>Yearly</div>
+                                <div class="spacer-20"></div>
+                            </div>
+                        </div>
+                    @endif
+
+                        <div class="col-md-12 ">
+                                <div class="col-md-12 text-center">
+                                    <h3>{{$price_plan->service_title}}</h3>
+                                </div>
+                                <div class="clearfix"></div>
                         </div>
 
-                    </div>
+
                 </div>
                 <div class="item pricing">
                     <div class="container">
@@ -58,93 +78,104 @@
                             <div class="col-lg-4 col-md-6 col-sm-12">
                                 <div class="pricing-s1 mb30">
                                     <div class="top">
-                                        <h2>Basic</h2>
-                                        <p class="plan-tagline">Best for personal</p>
+                                        <h2>{{$price_plan_title->basic_title}}</h2>
+                                        <p class="plan-tagline">{{$price_plan_note->basic_note}}</p>
                                     </div>
                                     <div class="mid text-light bg-color">
                                         <p class="price">
                                             <span class="currency">$</span>
-                                            <span class="m opt-1">5.59</span>
-                                            <span class="y opt-2">3.46</span>
-                                            <span class="month">p/mo</span>
+                                            <span class="m opt-1">{{$price_plan_price->basic_monthly}}</span>
+                                            <span class="y opt-2">{{$price_plan_price->basic_yearly}}</span>
+                                            <span class="month opt-3">p/mo</span>
+                                            <span class="year opt-4">p/y</span>
                                         </p>
                                     </div>
 
                                     <div class="bottom">
 
                                         <ul>
-                                            <li><i class="fa fa-check"></i>1x Processing Power</li>
-                                            <li><i class="fa fa-check"></i>1 Website</li>
-                                            <li><i class="fa fa-check"></i>1GB Disk Space</li>
-                                            <li><i class="fa fa-check"></i>Easy Website Builder</li>
-                                            <li><i class="fa fa-check"></i>99.9% Uptime Guarantee</li>
-                                            <li><i class="fa fa-check"></i>24/7 Customer Support</li>
+                                            @foreach($price_plan_info as $plan_info)
+                                            <li>
+                                                <i class="fa @if(is_null($plan_info->basic_info)) fa-close @else fa-check @endif"></i>
+                                                @if (isset($plan_info->basic_info))
+                                                    {{$plan_info->basic_info}}
+                                                @elseif (isset($plan_info->premium_info))
+                                                    {{$plan_info->premium_info}}
+                                                @else
+                                                    {{$plan_info->business_info}}
+                                                @endif
+                                            </li>
+                                            @endforeach
+                                            {{--<li><i class="fa fa-close"></i>1 Website</li>--}}
                                         </ul>
                                     </div>
 
-                                    <div class="action">
+                                   {{-- <div class="action">
                                         <a href="" class="btn-custom">Sign Up Now</a>
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-6 col-sm-12">
                                 <div class="pricing-s1 mb30">
                                     <div class="top">
-                                        <h2>Premium</h2>
-                                        <p class="plan-tagline">Best for small group
+                                        <h2>{{$price_plan_title->premium_title}}</h2>
+                                        <p class="plan-tagline">{{$price_plan_note->premium_note}}</p>
                                     </div>
                                     <div class="mid text-light bg-color-2">
                                         <p class="price">
                                             <span class="currency">$</span>
-                                            <span class="m opt-1">9.59</span>
-                                            <span class="y opt-2">7.46</span>
-                                            <span class="month">p/mo</span>
+                                            <span class="m opt-1">{{$price_plan_price->premium_monthly}}</span>
+                                            <span class="y opt-2">{{$price_plan_price->premium_yearly}}</span>
+                                            <span class="month opt-3">p/mo</span>
+                                            <span class="year opt-4">p/y</span>
                                         </p>
                                     </div>
                                     <div class="bottom">
                                         <ul>
-                                            <li><i class="fa fa-check"></i>6x Processing Power</li>
-                                            <li><i class="fa fa-check"></i>Unlimited Website</li>
-                                            <li><i class="fa fa-check"></i>100GB Disk Space</li>
-                                            <li><i class="fa fa-check"></i>Easy Website Builder</li>
-                                            <li><i class="fa fa-check"></i>99.9% Uptime Guarantee</li>
-                                            <li><i class="fa fa-check"></i>24/7 Customer Support</li>
+                                            @foreach($price_plan_info as $plan_info)
+                                                <li>
+                                                    <i class="fa @if(is_null($plan_info->premium_info)) fa-close @else fa-check @endif"></i>
+                                                    @if (isset($plan_info->premium_info))
+                                                        {{$plan_info->premium_info}}
+                                                    @else
+                                                        {{$plan_info->business_info}}
+                                                    @endif
+                                                </li>
+                                            @endforeach
                                         </ul>
                                     </div>
 
-                                    <div class="action">
+                                    {{--<div class="action">
                                         <a href="" class="btn-custom">Sign Up Now</a>
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-6 col-sm-12">
                                 <div class="pricing-s1 mb30">
                                     <div class="top">
-                                        <h2>Business</h2>
-                                        <p class="plan-tagline">Best for organization</p>
+                                        <h2>{{$price_plan_title->business_title}}</h2>
+                                        <p class="plan-tagline">{{$price_plan_note->business_note}}</p>
                                     </div>
                                     <div class="mid text-light bg-color-3">
                                         <p class="price">
                                             <span class="currency">$</span>
-                                            <span class="m opt-1">24.99</span>
-                                            <span class="y opt-2">16.49</span>
-                                            <span class="month">p/mo</span>
+                                            <span class="m opt-1">{{$price_plan_price->business_monthly}}</span>
+                                            <span class="y opt-2">{{$price_plan_price->business_yearly}}</span>
+                                            <span class="month opt-3">p/mo</span>
+                                            <span class="year opt-4">p/y</span>
                                         </p>
                                     </div>
                                     <div class="bottom">
                                         <ul>
-                                            <li><i class="fa fa-check"></i>6x Processing Power</li>
-                                            <li><i class="fa fa-check"></i>Unlimited Website</li>
-                                            <li><i class="fa fa-check"></i>100GB Disk Space</li>
-                                            <li><i class="fa fa-check"></i>Easy Website Builder</li>
-                                            <li><i class="fa fa-check"></i>99.9% Uptime Guarantee</li>
-                                            <li><i class="fa fa-check"></i>24/7 Customer Support</li>
+                                            @foreach($price_plan_info as $plan_info)
+                                                <li><i class="fa fa-check"></i>{{$plan_info->business_info}}</li>
+                                            @endforeach
                                         </ul>
                                     </div>
 
-                                    <div class="action">
+                                    {{--<div class="action">
                                         <a href="" class="btn-custom">Sign Up Now</a>
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                         </div>
@@ -153,6 +184,7 @@
             </div>
         </section>
         <!-- section close -->
+        @endforeach
 
 
         <section id="section-fun-facts" class="pt40 pb40 text-light bg-color-3">

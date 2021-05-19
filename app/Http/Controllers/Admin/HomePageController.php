@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Team;
 use Illuminate\Http\Request;
+use function PHPUnit\Framework\isEmpty;
 
 class HomePageController extends Controller
 {
@@ -51,18 +53,21 @@ class HomePageController extends Controller
 
     public function about_history()
     {
-        return view('admin.pages.home.about_history');
+        return view('admin.pages.home.about_history')->with([
+            'header'=>json_decode(get_static_option('about_page_header_info')),
+            'footer'=>json_decode(get_static_option('about_page_footer_info'))
+        ]);
     }
 
     public function about_history_update(Request $request)
     {
-
         $data=$this->validate($request, [
-            'homepage_about_title'=>'nullable|string',
-            'homepage_about_sub_title'=>'nullable|string',
-            'homepage_about_link'=>'nullable|string',
-            'homepage_about_video_url'=>'nullable|string',
-            'homepage_about_description'=>'nullable|string',
+            'about_page_header_section'=>'nullable|string',
+            'about_page_footer_section'=>'nullable|string',
+            'about_page_client_section'=>'nullable|string',
+            'about_page_team_section'=>'nullable|string',
+            'about_page_ads_section'=>'nullable|string',
+
             'about_page_main_section'=>'nullable|string',
             'about_page_advantages_section'=>'nullable|string',
             'about_page_key_feature_section'=>'nullable|string',
@@ -82,12 +87,24 @@ class HomePageController extends Controller
             'amenities_list'=>'nullable',
         ]);
 
+        update_static_option('about_page_header_info', json_encode ([
+            'title'=>$request['aboutpage_header_title'],
+            'subtitle'=>$request['aboutpage_header_subtitle'],
+            'image'=>$request['aboutpage_header_image'],
+            'description'=>$request['aboutpage_header_description'],
+        ]));
 
+        update_static_option('about_page_footer_info', json_encode ([
+            'image'=>$request['aboutpage_footer_image'],
+            'description'=>$request['aboutpage_footer_description'],
+        ]));
+
+/*
         $data['about_page_advantage_list']=json_encode ($data['advantage_list']);
         unset($data['advantage_list']);
 
         $data['about_page_amenities_list']=json_encode ($data['amenities_list']);
-        unset($data['amenities_list']);
+        unset($data['amenities_list']);*/
 
 
        /* if(isset($data['about_page_office_section_image1'])){
@@ -95,15 +112,30 @@ class HomePageController extends Controller
             unset($data['about_page_office_section_image1']);
         }*/
 
-
+/*
         if(isset($data['about_page_main_section_image1'])){
             $data['about_page_main_section_image']=$data['about_page_main_section_image'].','.$data['about_page_main_section_image1'];
             unset($data['about_page_main_section_image1']);
-        }
+        }*/
 
-
-        if (get_static_option('about_page_main_section')=='on'&& !isset($data['about_page_main_section'])){
+        /*if (get_static_option('about_page_main_section')=='on'&& !isset($data['about_page_main_section'])){
             $data['about_page_main_section']=null;
+        }*/
+
+        if (get_static_option('about_page_header_section')=='on'&& !isset($data['about_page_header_section'])){
+            $data['about_page_header_section']=null;
+        }
+        if (get_static_option('about_page_footer_section')=='on'&& !isset($data['about_page_footer_section'])){
+            $data['about_page_footer_section']=null;
+        }
+        if (get_static_option('about_page_team_section')=='on'&& !isset($data['about_page_team_section'])){
+            $data['about_page_team_section']=null;
+        }
+        if (get_static_option('about_page_client_section')=='on'&& !isset($data['about_page_client_section'])){
+            $data['about_page_client_section']=null;
+        }
+        if (get_static_option('about_page_ads_section')=='on'&& !isset($data['about_page_ads_section'])){
+            $data['about_page_ads_section']=null;
         }
 
         if (get_static_option('about_page_advantages_section')=='on'&& !isset($data['about_page_advantages_section'])){
@@ -127,26 +159,28 @@ class HomePageController extends Controller
     }
     public function home_setting()
     {
-        return view('admin.pages.home.homepage_setting');
+
+        return view('admin.pages.home.homepage_setting')->with([
+            'header_data'=>json_decode(get_static_option('homepage_header_setting_data')),
+            'creative_data'=>json_decode(get_static_option('homepage_creative_setting_data')),
+            'services_data'=>json_decode(get_static_option('homepage_services_setting_data')),
+            'testimonial_data'=>json_decode(get_static_option('homepage_testimonial_setting_data')),
+            'counter_data'=>json_decode(get_static_option('homepage_counter_setting_data')),
+            'client_data'=>json_decode(get_static_option('homepage_client_setting_data')),
+        ]);
     }
 
 
     public function home_setting_update(Request $request)
     {
 
-        $data=$this->validate($request, [
-            'home_key_features_section'=>'nullable|string',
-            'home_welcome_section'=>'nullable|string',
-            'home_departments_section'=>'nullable|string',
-            'home_mission_vision_section'=>'nullable|string',
-            'home_single_services_section'=>'nullable|string',
+        /*$data=$this->validate($request, [
+            'home_creative_section'=>'nullable|string',
             'home_services_section'=>'nullable|string',
-            'home_faq_section'=>'nullable|string',
-            'home_blog_section'=>'nullable|string',
-            'home_appointments_section'=>'nullable|string',
-            'home_exceptional_service_section'=>'nullable|string',
-            'home_testimonials_section'=>'nullable|string',
-            'home_call_us_section'=>'nullable|string',
+            'home_data_security_section'=>'nullable|string',
+            'home_testimonial_section'=>'nullable|string',
+            'home_counter_section'=>'nullable|string',
+            'home_mission_vision_section'=>'nullable|string',
 
             'home_additional_services_title'=>'nullable|string',
             'home_additional_services_image'=>'nullable|string',
@@ -161,59 +195,106 @@ class HomePageController extends Controller
             'home_call_us_section_subtitle'=>'nullable|string',
             'home_call_us_section_short_note'=>'nullable|string',
             'home_call_us_section_image'=>'nullable|string',
-        ]);
+        ]);*/
+
+        /*Header section*/
+        if(isset($request['image1']) && $request['image1']!=''){
+            $request['image']=$request['image'].','.$request['image1'];
+        }
+        $header_image=$request['image'];
+
+        $homepage_header_setting_data=array(
+            'title'=>$request['home_header_title'],
+            'subtitle'=>$request['subtitle'],
+            'image'=>$header_image,
+            'description'=>$request['header_short_description']);
+        update_static_option('homepage_header_setting_data',json_encode($homepage_header_setting_data));
+
+       /* creative section*/
+        if (get_static_option('home_creative_section')=='on'&& !isset($data['home_creative_section'])){
+            $data['home_creative_section']=null;
+        }
+        if(isset($request['creative_image1'])&&$request['creative_image1']!=''){
+            $request['creative_image']=$request['creative_image'].','.$request['creative_image1'];
+        }
+        $homepage_creative_setting_data=array(
+            'title'=>$request['home_creative_title'],
+            'main_image'=>$request['creative_main_image'],
+            'sub_image'=>$request['creative_image'],
+            'description'=>$request['creative_short_description'],
+            'btn'=>$request['home_creative_btn_title'],
+            'link'=>$request['home_creative_btn_link']
+        );
+        update_static_option('homepage_creative_setting_data',json_encode($homepage_creative_setting_data));
+
+        /* Services section*/
+        /*if (get_static_option('home_services_section')=='on'&& !isset($data['home_services_section'])){
+            $data['home_services_section']=null;
+        }
+        $data['home_services_section']=$request['home_services_show_number'];
+        */
+        $homepage_services_setting_data=array(
+            'title'=>$request['home_services_title'],
+            'subtitle'=>$request['home_services_subtitle'],
+            'description'=>$request['services_short_description'],
+            'btn'=>$request['home_services_btn_title'],
+            'link'=>$request['home_services_btn_link']
+        );
+        update_static_option('homepage_services_setting_data',json_encode($homepage_services_setting_data));
+
+        /*Testimonial Section*/
+        /*$data['home_services_section']=$request['home_services_show_number'];*/
+
+        $homepage_testimonial_setting_data=array(
+            'title'=>$request['home_testimonial_title'],
+            'subtitle'=>$request['home_testimonial_subtitle'],
+        );
+        update_static_option('homepage_testimonial_setting_data',json_encode($homepage_testimonial_setting_data));
+
+        /*Client Section */
+        if (get_static_option('home_client_title')=='on'&& !isset($data['home_client_title'])){
+            $data['home_client_title']=null;
+        }
+        if(isset($request['client_image1']) && $request['client_image1']!=''){
+            $request['client_image']=$request['client_image'].','.$request['client_image1'];
+        }
+        $homepage_client_setting_data=array(
+            'title'=>$request['home_client_title'],
+            'image'=>$request['client_image'],
+        );
+        update_static_option('homepage_client_setting_data',json_encode($homepage_client_setting_data));
+
+        /*Counter Section*/
+        /*$data['home_services_section']=$request['home_services_show_number'];*/
+
+        update_static_option('homepage_counter_setting_data',json_encode($request['counter']));
+
+/*
 
 
-        if (get_static_option('home_faq_section')=='on'&& !isset($data['home_faq_section'])){
-            $data['home_faq_section']=null;
+        if (get_static_option('home_creative_section')=='on'&& !isset($data['home_creative_section'])){
+            $data['home_creative_section']=null;
         }
 
-        if (get_static_option('home_welcome_section')=='on'&& !isset($data['home_welcome_section'])){
-            $data['home_welcome_section']=null;
+        if (get_static_option('home_data_security_section')=='on'&& !isset($data['home_data_security_section'])){
+            $data['home_data_security_section']=null;
         }
-        if (get_static_option('home_departments_section')=='on'&& !isset($data['home_departments_section'])){
-            $data['home_departments_section']=null;
+        if (get_static_option('home_testimonial_section')=='on'&& !isset($data['home_testimonial_section'])){
+            $data['home_testimonial_section']=null;
+        }
+
+        if (get_static_option('home_counter_section')=='on'&& !isset($data['home_counter_section'])){
+            $data['home_counter_section']=null;
         }
 
         if (get_static_option('home_mission_vision_section')=='on'&& !isset($data['home_mission_vision_section'])){
             $data['home_mission_vision_section']=null;
         }
 
-        if (get_static_option('home_single_services_section')=='on'&& !isset($data['home_single_services_section'])){
-            $data['home_single_services_section']=null;
-        }
-        if (get_static_option('home_services_section')=='on'&& !isset($data['home_services_section'])){
-            $data['home_services_section']=null;
-        }
-
-        if (get_static_option('home_faq_section')=='on'&& !isset($data['home_faq_section'])){
-            $data['home_faq_section']=null;
-        }
-
-        if (get_static_option('home_blog_section')=='on'&& !isset($data['home_blog_section'])){
-            $data['home_blog_section']=null;
-        }
-
-        if (get_static_option('home_appointments_section')=='on'&& !isset($data['home_appointments_section'])){
-            $data['home_appointments_section']=null;
-        }
-
-        if (get_static_option('home_exceptional_service_section')=='on'&& !isset($data['home_exceptional_service_section'])){
-            $data['home_exceptional_service_section']=null;
-        }
-        if (get_static_option('home_testimonials_section')=='on'&& !isset($data['home_testimonials_section'])){
-            $data['home_testimonials_section']=null;
-        }
-
-
-        if (get_static_option('home_call_us_section')=='on'&& !isset($data['home_call_us_section'])){
-            $data['home_call_us_section']=null;
-        }
-
 
         foreach ($data as $key => $value) {
             update_static_option($key, $value);
-        }
+        }*/
 
         return redirect()->route('admin.homepage.setting');
     }

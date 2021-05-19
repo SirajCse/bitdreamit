@@ -100,6 +100,12 @@
                     "icon": "bx bx-right-arrow-alt"
                 },
                 {
+                    "url": "admin/static_page",
+                    "name": "Static Setting",
+                    "i18n": "Create",
+                    "icon": "bx bx-right-arrow-alt"
+                },
+                {
                     "url": "admin/about_history",
                     "name": "About History",
                     "i18n": "Create",
@@ -135,6 +141,19 @@
                 },{
                     "url": "admin/blog/category",
                     "name": "Category",
+                    "i18n": "Users",
+                    "icon": "bx bx-right-arrow-alt"
+                }
+            ]
+        },{
+            "url": "#",
+            "name": "News",
+            "i18n": "settings",
+            "icon": "settings",
+            "submenu": [
+                {
+                    "url": "admin/news",
+                    "name": "News",
                     "i18n": "Users",
                     "icon": "bx bx-right-arrow-alt"
                 }
@@ -199,23 +218,13 @@
         },
         {
             "url": "#",
-            "name": "Doctors",
+            "name": "Team",
             "i18n": "settings",
             "icon": "settings",
             "submenu": [
                 {
-                    "url": "admin/doctor_list",
-                    "name": "Doctors",
-                    "i18n": "Users",
-                    "icon": "bx bx-right-arrow-alt"
-                },{
-                    "url": "admin/department",
-                    "name": "Department",
-                    "i18n": "Users",
-                    "icon": "bx bx-right-arrow-alt"
-                },{
-                    "url": "admin/doctor_degree",
-                    "name": "Degree",
+                    "url": "admin/team",
+                    "name": "Team",
                     "i18n": "Users",
                     "icon": "bx bx-right-arrow-alt"
                 }

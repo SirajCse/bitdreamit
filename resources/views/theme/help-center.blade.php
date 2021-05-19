@@ -56,7 +56,7 @@
                         <div class="feature-box f-boxed style-3 img-shadow">
                             <i class="bg-color i-circle fa fa-life-saver"></i>
                             <div class="text">
-                                <a href="service-single.html"><h4>Support Ticket</h4></a>
+                                <a href="#"><h4>Support Ticket</h4></a>
                                 Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem.
                             </div>
                             <i class="wm fa fa-life-saver"></i>
@@ -69,7 +69,7 @@
                         <div class="feature-box f-boxed style-3 img-shadow">
                             <i class="bg-color i-circle fa fa-phone"></i>
                             <div class="text">
-                                <a href="service-single.html"><h4>Phone Call</h4></a>
+                                <a href="#"><h4>Phone Call</h4></a>
                                 Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem.
                             </div>
                             <i class="wm fa fa-phone"></i>
@@ -82,7 +82,7 @@
                         <div class="feature-box f-boxed style-3 img-shadow">
                             <i class="bg-color i-circle fa fa-comments"></i>
                             <div class="text">
-                                <a href="service-single.html"><h4>Live Chat</h4></a>
+                                <a href="#"><h4>Live Chat</h4></a>
                                 Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem.
                             </div>
                             <i class="wm i-circle fa fa-comments"></i>

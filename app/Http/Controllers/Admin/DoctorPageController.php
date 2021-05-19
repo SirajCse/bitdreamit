@@ -29,11 +29,13 @@ class DoctorPageController extends Controller
      */
     public function create()
     {
-        $department = Department::where('status','on')->pluck('name','id')->all();
-        $degrees = Degree::pluck('name')->all();
-        $expertise = ExpertiseArea::pluck('name','id')->all();
 
-        return view('admin.home.doctor.create')->with(['department' => $department,'degrees' => $degrees,'expertise' => $expertise]);
+        return view('admin.home.doctor.create')
+            ->with([
+                'department' => Department::where('status','on')->pluck('name','id')->all(),
+                'degrees' => Degree::pluck('name')->all(),
+                'expertise' => ExpertiseArea::pluck('name','id')->all()
+            ]);
     }
 
     /**
@@ -175,5 +177,86 @@ class DoctorPageController extends Controller
 
         Ddoctor::find($id)->delete();
         return redirect()->route('admin.doctor_list.index');
+    }
+
+    public function generateSchedule(){
+        $departments = Department::where('status','on')->get();
+        $doc=array();
+        //schedule
+        $doccount=0;
+        foreach ($departments as $department){
+            $doctors= Ddoctor::with('department')->where('department_id',$department['id'])->get();
+            //dd($doctors);
+            $doccount++;
+            $i=0;
+            foreach ($doctors as $doctor){
+                $shedule=json_decode($doctor->schedule);
+                $j=$i++;
+
+                if (isset($shedule->saturday)) {
+                    $doc[$doccount][$department['name']]['saturday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->saturday,
+                    ];
+                }
+                if (isset($shedule->sunday)) {
+                    $doc[$doccount][$department['name']]['sunday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->sunday,
+                    ];
+                }
+                if (isset($shedule->monday)) {
+                    $doc[$doccount][$department['name']]['monday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->monday,
+                    ];
+                }
+
+
+                if (isset($shedule->tuesday)) {
+                    $doc[$doccount][$department['name']]['tuesday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->tuesday,
+                    ];
+                }
+
+                if (isset($shedule->wednesday)) {
+                    $doc[$doccount][$department['name']]['wednesday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->wednesday,
+                    ];
+                }
+
+                if (isset($shedule->thursday)) {
+                    $doc[$doccount][$department['name']]['thursday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->thursday,
+                    ];
+                }
+
+                if (isset($shedule->friday)) {
+                    $doc[$doccount][$department['name']]['friday'][$j]=[
+                        'doctor_name'=>$doctor->name,
+                        'doctor_slug'=>$doctor->slug,
+                        'doctor_image'=>$doctor->profile_image,
+                        'doctor_time'=>$shedule->friday,
+                    ];
+                }
+            }
+        }
+        dd($doc);
+        dd(json_encode($doc));
     }
 }

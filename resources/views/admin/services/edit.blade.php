@@ -34,21 +34,17 @@
                                     <input type="text" id="title" class="form-control" name="title" placeholder="Title" value="{{$service->title}}" required data-validation-required-message="This title field is required">
                                 </div>
                             </div>
-
                             <div class="form-group">
                                 <div class="controls">
-                                    <label>Slug</label>
-                                    <input type="text" id="slug" class="form-control" name="slug" placeholder="slug"  value="{{$service->slug}}"  data-validation-required-message="This slug field is required">
+                                    <label>Subtitle</label>
+                                    <input type="text" id="subtitle" class="form-control" name="subtitle" placeholder="Subtitle" value="{{$service->subtitle}}" >
                                 </div>
                             </div>
-
-
                             <div class="position-relative ">
                                 <label for="textarea-counter">Short Description</label>
                                 <fieldset class="form-label-group mb-0">
                                     <textarea class="form-control " id="short_description" rows="4" required name="excerpt"
-                                              placeholder="Please short description">
-                                        {{$service->excerpt}}
+                                              placeholder="Please short description">{{$service->excerpt}}
                                     </textarea>
                                 </fieldset>
                             </div>
@@ -61,6 +57,108 @@
                                     </textarea>
                                 </fieldset>
                             </div>
+
+                            <div class="position-relative pt-2 ">
+                                <label for="textarea-counter">Benefits</label>
+                                <fieldset class="form-label-group mb-0">
+                                    <div class="form repeater-default">
+                                        <div data-repeater-list="benefits">
+
+                                            <div class="row justify-content-between">
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="form-group">
+                                                    <span class="input-group-text">Icon</span>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-7 col-sm-12">
+                                                <div class="form-group">
+                                                    <span class="input-group-text ">Title</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                            </div>
+                                            </div>
+                                            @foreach (json_decode($service->benefits) as $benefit)
+                                                <div data-repeater-item>
+                                                    <div class="row justify-content-between">
+                                                        <div class="col-md-3 col-sm-12">
+                                                            <div class="form-group">
+                                                                <input type="text" class="form-control" name="icon" value="{{$benefit->icon}}" placeholder="Icon">
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-7 col-sm-12">
+                                                            <div class="form-group">
+                                                                <input type="text" class="form-control" name="title" value="{{$benefit->title}}" placeholder="Title">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-2 col-sm-12 form-group d-flex">
+                                                            <button
+                                                                class="btn btn-danger btn-sm text-nowrap"
+                                                                data-repeater-delete type="button">
+                                                                Delete
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col p-0">
+                                                <button class="btn btn-primary btn-sm" data-repeater-create type="button">
+                                                    Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="position-relative pt-2 ">
+                                <label for="textarea-counter">FAQs</label>
+                                <fieldset class="form-label-group mb-0">
+                                    <div class="form repeater-default">
+                                        <div data-repeater-list="faqs">
+                                            @foreach (json_decode($service->faqs) as $faq)
+
+                                            <div data-repeater-item>
+                                                <div class="row justify-content-between">
+                                                    <div class="col-md-12 col-sm-12">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">Question</span>
+                                                            <input type="text" class="form-control" name="question" value="{{$faq->question}}" placeholder="Question">
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">Answer</span>
+                                                            <textarea type="text" class="form-control" name="answer"  placeholder="Answer">{{$faq->answer}}
+                                                            </textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-12 form-group d-flex align-content-center">
+                                                        <button class="btn btn-danger btn-sm text-nowrap align-content-center" data-repeater-delete type="button">
+                                                            Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @endforeach
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col p-0">
+                                                <button class="btn btn-primary btn-sm" data-repeater-create type="button">
+                                                    Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
                         </div>
                     </div>
 
@@ -125,7 +223,7 @@
                         <div class="card-content pr-2 pl-2 pb-1 pt-1">
                             <div class="position-relative">
                                 <div id="holder" class="text-center p-1">
-                                    <img src="{{url('/').$service->thumb()}}" alt="service image"  height="120px">
+                                    <img src="{{$service->thumb()}}" alt="service image"  height="120px">
                                 </div>
                                 <div class="text-center">
                                <span class="input-group-btn text-center">
@@ -158,31 +256,18 @@
 
                     <div class="card ">
                         <div class="card-header border-bottom">
-                            <h4 class="card-title d-flex align-items-center"> Category</h4>
+                            <h4 class="card-title d-flex align-items-center"> Icon</h4>
                         </div>
                         <div class="card-content pr-2 pl-2 pb-1 pt-1">
-                            <select class="form-control select2" id="category_id" name="categories_id">
+                            {{--<select class="form-control select2" id="category_id" name="categories_id">
                                 <option value="">Select Service Category</option>
                                 @foreach($service_category as $key => $value  )
                                     <option value="{{$key}}" @if ($service->categories_id==$key) selected @endif >{{$value}}</option>
                                 @endforeach
-                            </select>
+                            </select>--}}
+                            <input type="text"  class="form-control" name="icon" placeholder="icon"  value="{{$service->icon}}"  data-validation-required-message="This slug field is required">
                         </div>
                     </div>
-
-                    <div class="card ">
-                        <div class="card-header border-bottom">
-                            <h4 class="card-title d-flex align-items-center"> FAQ</h4>
-                        </div>
-                        <div class="card-content pr-2 pl-2 pb-1 pt-1">
-                            <select class="form-control  select2" id="faqs" name="faqs_id">
-                                <option value="1">Published</option>
-                                <option value="2">Draft</option>
-                                <option value="3">Pending</option>
-                            </select>
-                        </div>
-                    </div>
-
                 </div>
 
             </div>
@@ -194,7 +279,7 @@
 {{-- vendor scripts --}}
 @section('vendor-scripts')
     <script src="{{asset('backend/vendors/js/forms/select/select2.full.min.js')}}"></script>
-    <script src="//cdn.ckeditor.com/4.6.2/standard/ckeditor.js"></script>
+    <script src="//cdn.ckeditor.com/4.6.2/full/ckeditor.js"></script>
     <script>
         var options = {
             filebrowserImageBrowseUrl: '/filemanager?type=Images',
@@ -215,6 +300,7 @@
 @section('page-scripts')
     <script src="{{asset('backend/js/scripts/forms/select/form-select2.js')}}"></script>
     <script src="{{asset('backend/vendors/js/extensions/toastr.min.js')}}"></script>
+    <script src="{{asset('backend/vendors/js/forms/repeater/jquery.repeater.min.js')}}"></script>
     <script src="{{asset('vendor/laravel-filemanager/js/stand-alone-button.js')}}"></script>
 
     <script>
@@ -225,6 +311,17 @@
             });
         });
         $('#lfm').filemanager('image');
+
+        $('.repeater-default').repeater({
+            show: function () {
+                $(this).slideDown();
+            },
+            hide: function (deleteElement) {
+                if (confirm('Are you sure you want to delete this element?')) {
+                    $(this).slideUp(deleteElement);
+                }
+            }
+        });
     </script>
 
 @endsection

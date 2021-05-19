@@ -15,11 +15,18 @@ License: You must have a valid license purchased only from theme (the above link
 <!-- BEGIN: Head-->
 <head>
     <meta charset="utf-8" />
-    <title>Bit Dream IT Saas Software Startup Website Template</title>
+    <title>Bit Dream IT | Welcome to visit BitDreamIT.Com</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="Bit Dream IT Saas Software Startup Website Template" name="description" />
-    <meta content="" name="keywords" />
-    <meta content="" name="siraj@bitdreamit.com" />
+    <meta content="Bit Dream IT | Welcome to visit BitDreamIT.Com" name="description" />
+    <meta name="keywords" content="App Development, Web Development, Shop Management, VPN reseller distribution, quotation, crm, business, erp, School Management, Existing Software update, Web hosting , erp, accounting software, live chat"/>
+    <meta name="description" content="Bit Dream It is a software solution and distributor of software firm. App Development, Web Development, Shop Management, VPN reseller distribution, quotation, crm, business, erp, School Management, Existing Software update, Web hosting , erp, accounting software, live chat."/>
+    <meta name="og:title" content="Start Your Business With Bit Dream IT"/>
+    <meta name="og:type" content="Bit Dream It is a software solution and distributor of software firm. App Development, Web Development, Shop Management, VPN reseller distribution, quotation, crm, business, erp, School Management, Existing Software update, Web hosting , erp, accounting software, live chat."/>
+    <meta name="og:url" content="{{url('/')}}"/>
+    <meta name="og:image" content="{{url('/')}}/backend/images/ico/favicon.ico"/>
+    <meta name="og:site_name" content="Bit Dream IT"/>
+    <meta name="og:description" content="Bit Dream It is a software solution and distributor of software firm. App Development, Web Development, Shop Management, VPN reseller distribution, quotation, crm, business, erp, School Management, Existing Software update, Web hosting , erp, accounting software, live chat."/>
+    <meta content="" name="info@bitdreamit.com" />
 
 <!--[if lt IE 9]>
         <script src="{{asset('theme/js/html5shiv.js')}}"></script>
@@ -42,6 +49,7 @@ License: You must have a valid license purchased only from theme (the above link
     <!-- color scheme -->
     <link href="{{asset('theme/css/colors/scheme-01.css')}}" rel="stylesheet"  type="text/css">
     <link href="{{asset('theme/css/coloring.css')}}" rel="stylesheet"  type="text/css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"  type="text/css">
 
 
 </head>
@@ -55,10 +63,8 @@ License: You must have a valid license purchased only from theme (the above link
     @include('theme.layouts.header')
 
 <!-- content begin -->
-
-        @yield('content')
-
-    <!-- content close -->
+    @yield('content')
+<!-- content close -->
 
 <!-- footer begin -->
 @include('theme.layouts.footer')
@@ -71,9 +77,7 @@ License: You must have a valid license purchased only from theme (the above link
         </div>
     </div>
 </div>
-{{--@include('panels.scripts')--}}
 @include('theme.layouts.scripts')
 </body>
-
 <!-- END: Body-->
 </html>

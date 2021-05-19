@@ -136,6 +136,10 @@
                                                 <input class="form-control form-control-sm" id="social_contact_instagram" name="social_contact_instagram" type="text" value="{{get_static_option('social_contact_instagram')}}"  placeholder="{{__('Instagram')}}">
                                             </div>
                                             <div class="col-sm-6 mt-1">
+                                                <h6>Linkedin</h6>
+                                                <input class="form-control form-control-sm" id="social_contact_linkedin" name="social_contact_linkedin" type="text" value="{{get_static_option('social_contact_linkedin')}}"  placeholder="{{__('Linkedin')}}">
+                                            </div>
+                                            <div class="col-sm-6 mt-1">
                                                 <h6>Youtube</h6>
                                                 <input class="form-control form-control-sm" id="social_contact_youtube" name="social_contact_youtube" type="text" value="{{get_static_option('social_contact_youtube')}}"  placeholder="{{__('Youtube')}}">
                                             </div>

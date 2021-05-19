@@ -10,14 +10,14 @@ class Services extends Model
 	use HasFactory;
     protected $table = 'services';
 
-    protected $fillable = ['title','slug','status','feature','image','order','categories_id','faqs_id','excerpt','description','meta_tags','meta_description'];
+    protected $fillable = ['title','subtitle','slug','status','feature','image','icon','order','benefits','faqs','excerpt','description','meta_tags','meta_description'];
 
-    public function category(){
+    /*public function category(){
         return $this->belongsTo('App\Models\ServiceCategory','categories_id');
     }
     public function faq(){
         return $this->belongsTo('App\Models\Faq','faqs_id');
-    }
+    }*/
     public function setSlugAttribute($value) {
 
         if (static::whereSlug($slug = $value)->where('id', '!=', $this->id)->exists()) {
@@ -42,17 +42,6 @@ class Services extends Model
     public function thumb()
     {
         return url('/').pathinfo("$this->image",PATHINFO_DIRNAME).'/thumbs/'.pathinfo("$this->image",PATHINFO_FILENAME).'.'.pathinfo("$this->image",PATHINFO_EXTENSION);
-
-        /*
-         * $path = $image; //this is the image path
-        $type = pathinfo($path, PATHINFO_EXTENSION);
-        $data = file_get_contents($path);
-        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
-        */
-        /*$fp = pathinfo($this->image);
-        return url('/').$fp['dirname'].'/thumbs/'.$fp['filename'].'.'.$fp['extension'];*/
-        /*$fp = pathinfo($this->image);
-        return 'data:image/' . $fp['extension'] . ';base64,' . base64_encode(file_get_contents(url('/').$this->image));*/
     }
 
 
