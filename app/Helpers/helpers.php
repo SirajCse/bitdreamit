@@ -1946,14 +1946,14 @@ function get_cart_subtotal($currency_symbol = true)
     return $return_val;
 }
 
-function get_cart_coupon_discount_by_code($symbol = true, $code)
+function get_cart_coupon_discount_by_code($symbol = true, $code = '')
 {
     $return_val = $symbol ? amount_with_currency_symbol(0) : 0;
     if (!empty($code)) {
         return $return_val;
     }
     if (!empty($get_coupon_discount)) {
-        $coupon_details = \App\Models\ProductCoupon::where('code', $code)->first();
+        $coupon_details = ProductCoupon::where('code', $code)->first();
         if ($coupon_details->discount_type == 'percentage') {
             $return_val = $symbol ? $coupon_details->discount . '%' : intval($coupon_details->discount);
         } elseif ($coupon_details->discount_type == 'amount') {

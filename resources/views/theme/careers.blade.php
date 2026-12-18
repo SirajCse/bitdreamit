@@ -1,6 +1,6 @@
 @extends('theme.layouts.layoutMaster')
 {{-- page title --}}
-@section('title','Home')
+@section('title','Careers')
 
 {{-- vendor styles --}}
 @section('vendor-styles')

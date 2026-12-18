@@ -167,23 +167,19 @@ class FrontendController extends Controller
         $mail->email = $email;
         $mail->subject = $subject;
         $mail->message = $message;
-        $receiver=get_static_option('contact_email');
-        if($receiver){
-            try{
-                if (Mail::to($receiver)->send(new ContactUs($mail))) {
-                    dd('Moony');
-                }
-                dd('siraj');
-
-                return redirect()->back()->with('success', 'Your Message send sucessfully.');
-
-            }catch (\Exception $e) {
-                return redirect()->back()->with('fail', 'Error Occured, Please try again !');
-            }
-            dd(get_static_option('contact_email'));
+        $receiver = get_static_option('contact_email');
+        if (!$receiver) {
+            return back()->withInput()->with('fail', 'Contact email is not configured.');
         }
 
+        try {
+            Mail::to($receiver)->send(new ContactUs($mail));
+        } catch (\Exception $e) {
+            report($e);
+            return back()->withInput()->with('fail', 'Error Occured, Please try again !');
+        }
 
+        return back()->with('success', 'Your message was sent successfully.');
     }
 
 

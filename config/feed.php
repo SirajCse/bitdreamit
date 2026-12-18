@@ -17,6 +17,7 @@ return [
              * The feed will be available on this url.
              */
             'url' => '',
+            'format' => 'atom',
 
             'title' => 'My feed',
             'description' => 'The description of the feed.',
